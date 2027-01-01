@@ -890,7 +890,7 @@ export function CuttingPreviewPanel({
                     type="button"
                     size="sm"
                     variant="outline"
-                    onClick={() =>
+                                       onClick={() =>
                       downloadPieceSvg(
                         expandedPiece.piece,
                         showGrid,
@@ -898,8 +898,10 @@ export function CuttingPreviewPanel({
                         showPointScales,
                         showRulers,
                         expandedPiece.diagramConfig,
+                        activeSketch,
                       )
                     }
+
                   >
                     <Download className="size-4" /> {bi("ഡൗൺലോഡ്", "Download SVG")}
                   </Button>
