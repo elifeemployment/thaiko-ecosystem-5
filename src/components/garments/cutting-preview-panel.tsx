@@ -175,17 +175,94 @@ export function CuttingPreviewPanel({
     piece: CalculatedPiece;
     diagramConfig: PatternDiagramConfig;
     previewUrl: string;
+    viewBox: { width: number; height: number };
   } | null>(null);
   const [popupZoom, setPopupZoom] = useState(1);
+
+  const [sketchesByPieceId, setSketchesByPieceId] = useState<Record<string, PieceSketch>>({});
+  const [sketchHistoryByPieceId, setSketchHistoryByPieceId] = useState<Record<string, PieceSketch[]>>({});
+  const [sketchTool, setSketchTool] = useState<SketchTool>("select");
+  const [sketchTextColor, setSketchTextColor] = useState<SketchColor>("red");
+  const [selectedSketchId, setSelectedSketchId] = useState<string | null>(null);
 
   const openPiecePopup = (
     piece: CalculatedPiece,
     diagramConfig: PatternDiagramConfig,
+    rawSvg: string,
     previewUrl: string,
   ) => {
     setPopupZoom(1);
-    setExpandedPiece({ piece, diagramConfig, previewUrl });
+    setSelectedSketchId(null);
+    setSketchTool("select");
+    setExpandedPiece({
+      piece,
+      diagramConfig,
+      previewUrl,
+      viewBox: parseSvgViewBox(rawSvg),
+    });
   };
+
+  const activePieceId = expandedPiece?.piece.pieceId ?? null;
+  const activeSketch = activePieceId ? (sketchesByPieceId[activePieceId] ?? EMPTY_SKETCH) : EMPTY_SKETCH;
+  const activeHistory = activePieceId ? (sketchHistoryByPieceId[activePieceId] ?? []) : [];
+  const selectedLine = activeSketch.lines.find((l) => l.id === selectedSketchId) ?? null;
+
+  const updateActiveSketch = (next: PieceSketch, recordHistory = false) => {
+    if (!activePieceId) return;
+    if (recordHistory) {
+      const prev = sketchesByPieceId[activePieceId] ?? EMPTY_SKETCH;
+      setSketchHistoryByPieceId((h) => ({
+        ...h,
+        [activePieceId]: [...(h[activePieceId] ?? []).slice(-29), prev],
+      }));
+    }
+    setSketchesByPieceId((map) => ({ ...map, [activePieceId]: next }));
+  };
+
+  const handleUndoSketch = () => {
+    if (!activePieceId || activeHistory.length === 0) return;
+    const previous = activeHistory[activeHistory.length - 1] ?? EMPTY_SKETCH;
+    setSketchHistoryByPieceId((h) => ({
+      ...h,
+      [activePieceId]: activeHistory.slice(0, -1),
+    }));
+    setSketchesByPieceId((map) => ({ ...map, [activePieceId]: previous }));
+    setSelectedSketchId(null);
+  };
+
+  const handleStraightenSelected = () => {
+    if (!selectedLine) return;
+    updateActiveSketch(
+      {
+        ...activeSketch,
+        lines: activeSketch.lines.map((line) => {
+          if (line.id !== selectedLine.id) return line;
+          const { cx: _cx, cy: _cy, ...straight } = line;
+          return straight;
+        }),
+      },
+      true,
+    );
+  };
+
+  const handleDeleteSelected = () => {
+    if (!selectedSketchId) return;
+    updateActiveSketch(
+      {
+        lines: activeSketch.lines.filter((l) => l.id !== selectedSketchId),
+        texts: activeSketch.texts.filter((t) => t.id !== selectedSketchId),
+      },
+      true,
+    );
+    setSelectedSketchId(null);
+  };
+
+  const handleClearSketch = () => {
+    if (!hasSketchContent(activeSketch)) return;
+    updateActiveSketch(EMPTY_SKETCH, true);
+    setSelectedSketchId(null);
+  };
+
 
   
   const [fabricMode, setFabricMode] = useState<FabricMode>("open");
