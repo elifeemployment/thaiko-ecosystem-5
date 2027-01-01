@@ -43,7 +43,14 @@ function Block({ title, children }: { title: string; children: React.ReactNode }
 const TAB_CLASS = "h-auto min-w-0 flex-col gap-0 px-1 py-1.5 whitespace-normal";
 
 /** One model as the customer, the measurement expert and the tailor will each see it. */
-export function ModelPreview({ model }: { model: GarmentModel }) {
+export function ModelPreview({
+  model,
+  customerOnly = false,
+}: {
+  model: GarmentModel;
+  customerOnly?: boolean;
+}) {
+
   const [selectedVersion, setSelectedVersion] = useState<VersionEntry | null>(null);
   const shown: GarmentModel = selectedVersion?.snapshot
     ? { ...selectedVersion.snapshot, history: model.history }
