@@ -907,6 +907,40 @@ export function CuttingPreviewPanel({
                   </Button>
                 </div>
               </DialogHeader>
+              <SvgSketchToolbar
+                tool={sketchTool}
+                onToolChange={setSketchTool}
+                textColor={sketchTextColor}
+                onTextColorChange={setSketchTextColor}
+                selectedLineIsCurved={Boolean(
+                  selectedLine && (selectedLine.cx !== undefined || selectedLine.cy !== undefined),
+                )}
+                hasSelection={selectedSketchId !== null}
+                canUndo={activeHistory.length > 0}
+                hasAnySketch={hasSketchContent(activeSketch)}
+                onStraightenSelected={handleStraightenSelected}
+                onDeleteSelected={handleDeleteSelected}
+                onUndo={handleUndoSketch}
+                onClear={handleClearSketch}
+              />
+
+              <div className="min-h-0 flex-1 overflow-auto rounded-lg border bg-white p-4">
+                <SvgSketchCanvas
+                  previewUrl={expandedPiece.previewUrl}
+                  alt={bi(
+                    expandedPiece.piece.nameMl,
+                    `${expandedPiece.piece.code} pattern diagram`,
+                  )}
+                  viewBox={expandedPiece.viewBox}
+                  zoom={popupZoom}
+                  tool={sketchTool}
+                  textColor={sketchTextColor}
+                  sketch={activeSketch}
+                  selectedId={selectedSketchId}
+                  onSelect={setSelectedSketchId}
+                  onChange={updateActiveSketch}
+                />
+              </div>
 
               <div className="min-h-0 flex-1 overflow-auto rounded-lg border bg-white p-4">
                 <img
