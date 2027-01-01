@@ -1,4 +1,5 @@
 import {
+  Hand,
   MousePointer2,
   Pencil,
   Spline,
@@ -12,7 +13,7 @@ import { Input } from "@/components/ui/input";
 import { bi } from "@/lib/bilingual";
 
 export type SketchColor = "red" | "green";
-export type SketchTool = "select" | "line-red" | "line-green" | "text";
+export type SketchTool = "pan" | "select" | "line-red" | "line-green" | "text";
 
 export interface SketchLine {
   id: string;
@@ -137,148 +138,156 @@ export function SvgSketchToolbar({
   onClear,
 }: SvgSketchToolbarProps) {
   return (
-    <div className="flex flex-wrap items-center gap-2 rounded-lg border bg-muted/30 p-2">
-      <div className="flex flex-wrap items-center gap-1">
+    <div className="shrink-0 border-t bg-background px-2 py-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))]">
+      <div className="flex items-center gap-1 overflow-x-auto [scrollbar-width:none]">
+        <Button
+          type="button"
+          size="sm"
+          variant={tool === "pan" ? "default" : "outline"}
+          className="h-8 shrink-0 gap-1 px-2.5 text-xs whitespace-nowrap"
+          aria-label={bi("സ്ക്രോൾ / നീക്കുക", "Pan & Scroll")}
+          onClick={() => onToolChange("pan")}
+        >
+          <Hand className="size-3.5" />
+          <span>{bi("നീക്കുക", "Pan")}</span>
+        </Button>
+
         <Button
           type="button"
           size="sm"
           variant={tool === "select" ? "default" : "outline"}
-          className="h-8 gap-1.5"
+          className="h-8 shrink-0 gap-1 px-2.5 text-xs whitespace-nowrap"
+          aria-label={bi("തിരഞ്ഞെടുക്കുക / വളവ്", "Select / Curve")}
           onClick={() => onToolChange("select")}
         >
           <MousePointer2 className="size-3.5" />
-          {bi("തിരഞ്ഞെടുക്കുക / വളവ്", "Select / Curve")}
+          <span>{bi("വളവ്", "Curve")}</span>
         </Button>
 
         <Button
           type="button"
           size="sm"
           variant={tool === "line-red" ? "default" : "outline"}
-          className="h-8 gap-1.5"
+          className="h-8 shrink-0 gap-1 px-2.5 text-xs whitespace-nowrap"
+          aria-label={bi("ചുവപ്പ് വര", "Red Line")}
           onClick={() => onToolChange("line-red")}
         >
-          <Pencil className="size-3.5" style={{ color: tool === "line-red" ? "currentColor" : COLOR_HEX.red }} />
-          {bi("ചുവപ്പ് വര", "Red Line")}
+          <Pencil
+            className="size-3.5"
+            style={{ color: tool === "line-red" ? "currentColor" : COLOR_HEX.red }}
+          />
+          <span>{bi("ചുവപ്പ്", "Red")}</span>
         </Button>
 
         <Button
           type="button"
           size="sm"
           variant={tool === "line-green" ? "default" : "outline"}
-          className="h-8 gap-1.5"
+          className="h-8 shrink-0 gap-1 px-2.5 text-xs whitespace-nowrap"
+          aria-label={bi("പച്ച വര", "Green Line")}
           onClick={() => onToolChange("line-green")}
         >
-          <Pencil className="size-3.5" style={{ color: tool === "line-green" ? "currentColor" : COLOR_HEX.green }} />
-          {bi("പച്ച വര", "Green Line")}
+          <Pencil
+            className="size-3.5"
+            style={{ color: tool === "line-green" ? "currentColor" : COLOR_HEX.green }}
+          />
+          <span>{bi("പച്ച", "Green")}</span>
         </Button>
 
         <Button
           type="button"
           size="sm"
           variant={tool === "text" ? "default" : "outline"}
-          className="h-8 gap-1.5"
+          className="h-8 shrink-0 gap-1 px-2.5 text-xs whitespace-nowrap"
+          aria-label={bi("ടെക്സ്റ്റ് ചേർക്കുക", "Add Text")}
           onClick={() => onToolChange("text")}
         >
           <Type className="size-3.5" />
-          {bi("ടെക്സ്റ്റ് ചേർക്കുക", "Add Text")}
+          <span>{bi("ടെക്സ്റ്റ്", "Text")}</span>
         </Button>
-      </div>
 
-      {tool === "text" ? (
-        <div className="flex items-center gap-1 border-l pl-2">
+        {tool === "text" ? (
+          <div className="flex shrink-0 items-center gap-1 border-l pl-1">
+            <Button
+              type="button"
+              size="icon"
+              variant={textColor === "red" ? "default" : "outline"}
+              className="size-8"
+              aria-label={bi("ചുവപ്പ് ടെക്സ്റ്റ്", "Red text")}
+              onClick={() => onTextColorChange("red")}
+            >
+              <span
+                className="inline-block size-3 rounded-full ring-1 ring-background"
+                style={{ backgroundColor: COLOR_HEX.red }}
+              />
+            </Button>
+            <Button
+              type="button"
+              size="icon"
+              variant={textColor === "green" ? "default" : "outline"}
+              className="size-8"
+              aria-label={bi("പച്ച ടെക്സ്റ്റ്", "Green text")}
+              onClick={() => onTextColorChange("green")}
+            >
+              <span
+                className="inline-block size-3 rounded-full ring-1 ring-background"
+                style={{ backgroundColor: COLOR_HEX.green }}
+              />
+            </Button>
+          </div>
+        ) : null}
+
+        <div className="ml-auto flex shrink-0 items-center gap-1 border-l pl-1">
+          {selectedLineIsCurved ? (
+            <Button
+              type="button"
+              size="icon"
+              variant="outline"
+              className="size-8"
+              aria-label={bi("നേർവരയാക്കുക", "Straighten")}
+              title={bi("നേർവരയാക്കുക", "Straighten")}
+              onClick={onStraightenSelected}
+            >
+              <Spline className="size-3.5" />
+            </Button>
+          ) : null}
+          {hasSelection ? (
+            <Button
+              type="button"
+              size="icon"
+              variant="outline"
+              className="size-8 text-destructive"
+              aria-label={bi("നീക്കം ചെയ്യുക", "Delete")}
+              title={bi("നീക്കം ചെയ്യുക", "Delete")}
+              onClick={onDeleteSelected}
+            >
+              <Trash2 className="size-3.5" />
+            </Button>
+          ) : null}
           <Button
             type="button"
-            size="sm"
-            variant={textColor === "red" ? "default" : "outline"}
-            className="h-8 px-2 text-xs"
-            onClick={() => onTextColorChange("red")}
+            size="icon"
+            variant="outline"
+            className="size-8"
+            disabled={!canUndo}
+            aria-label={bi("പിന്നോട്ട്", "Undo")}
+            title={bi("പിന്നോട്ട്", "Undo")}
+            onClick={onUndo}
           >
-            <span
-              className="mr-1 inline-block size-2.5 rounded-full"
-              style={{ backgroundColor: COLOR_HEX.red }}
-            />
-            {bi("ചുവപ്പ്", "Red")}
+            <Undo2 className="size-3.5" />
           </Button>
           <Button
             type="button"
             size="sm"
-            variant={textColor === "green" ? "default" : "outline"}
-            className="h-8 px-2 text-xs"
-            onClick={() => onTextColorChange("green")}
+            variant="ghost"
+            className="h-8 shrink-0 px-2 text-xs text-muted-foreground whitespace-nowrap"
+            disabled={!hasAnySketch}
+            onClick={onClear}
           >
-            <span
-              className="mr-1 inline-block size-2.5 rounded-full"
-              style={{ backgroundColor: COLOR_HEX.green }}
-            />
-            {bi("പച്ച", "Green")}
+            {bi("മായ്ക്കുക", "Clear")}
           </Button>
         </div>
-      ) : null}
-
-      <div className="ml-auto flex flex-wrap items-center gap-1">
-        {selectedLineIsCurved ? (
-          <Button
-            type="button"
-            size="sm"
-            variant="outline"
-            className="h-8 gap-1"
-            onClick={onStraightenSelected}
-          >
-            <Spline className="size-3.5" />
-            {bi("നേർവരയാക്കുക", "Straighten")}
-          </Button>
-        ) : null}
-        {hasSelection ? (
-          <Button
-            type="button"
-            size="sm"
-            variant="outline"
-            className="h-8 gap-1 text-destructive"
-            onClick={onDeleteSelected}
-          >
-            <Trash2 className="size-3.5" />
-            {bi("നീക്കം ചെയ്യുക", "Delete")}
-          </Button>
-        ) : null}
-        <Button
-          type="button"
-          size="sm"
-          variant="outline"
-          className="h-8 gap-1"
-          disabled={!canUndo}
-          onClick={onUndo}
-        >
-          <Undo2 className="size-3.5" />
-          {bi("പിന്നോട്ട്", "Undo")}
-        </Button>
-        <Button
-          type="button"
-          size="sm"
-          variant="ghost"
-          className="h-8 text-xs text-muted-foreground"
-          disabled={!hasAnySketch}
-          onClick={onClear}
-        >
-          {bi("എല്ലാം മായ്ക്കുക", "Clear")}
-        </Button>
       </div>
-
-      <p className="w-full text-xs text-muted-foreground">
-        {tool === "select"
-          ? bi(
-              "ഒരു വരയിൽ ക്ലിക്ക് ചെയ്ത് നടുവിലെ പോയിന്റ് വലിച്ചാൽ വളവാക്കി മാറ്റാം. ടെക്സ്റ്റ് വലിച്ചു നീക്കാം.",
-              "Click a line and drag its middle handle to bend it into a curve. Drag text notes to move them.",
-            )
-          : tool === "text"
-            ? bi(
-                "ഡയഗ്രത്തിൽ ടെക്സ്റ്റ് ചേർക്കേണ്ട സ്ഥലത്ത് ക്ലിക്ക് ചെയ്യുക.",
-                "Click anywhere on the diagram to place a text note.",
-              )
-            : bi(
-                "ആദ്യ പോയിന്റിൽ ക്ലിക്ക് ചെയ്യുക, തുടർന്ന് രണ്ടാമത്തെ പോയിന്റിൽ ക്ലിക്ക് ചെയ്ത് വര വരയ്ക്കുക.",
-                "Click the start point, then click the end point to draw a line.",
-              )}
-      </p>
     </div>
   );
 }
@@ -337,7 +346,8 @@ export function SvgSketchCanvas({
   };
 
   const handleBackgroundPointerDown = (e: React.PointerEvent<SVGSVGElement>) => {
-    if (e.button !== 0) return;
+    if (tool === "pan") return;
+    if (e.pointerType === "mouse" && e.button !== 0) return;
     const pt = getSvgPoint(e.clientX, e.clientY);
     if (!pt) return;
 
@@ -375,6 +385,7 @@ export function SvgSketchCanvas({
   };
 
   const handlePointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
+    if (tool === "pan") return;
     const pt = getSvgPoint(e.clientX, e.clientY);
     if (!pt) return;
 
@@ -438,12 +449,26 @@ export function SvgSketchCanvas({
     }
   };
 
-  const handlePointerUp = () => {
-    if (drag) setDrag(null);
+  const handlePointerUp = (e: React.PointerEvent<SVGSVGElement>) => {
+    if (drag) {
+      try {
+        if (svgRef.current?.hasPointerCapture(e.pointerId)) {
+          svgRef.current.releasePointerCapture(e.pointerId);
+        }
+      } catch {
+        // ignore if pointer was already released
+      }
+      setDrag(null);
+    }
   };
 
   const startHandleDrag = (e: React.PointerEvent, nextDrag: DragState) => {
     e.stopPropagation();
+    try {
+      svgRef.current?.setPointerCapture(e.pointerId);
+    } catch {
+      // ignore if capture is unsupported
+    }
     onSelect(nextDrag.id);
     onChange(sketch, true); // snapshot before dragging so Undo restores pre-drag state
     setDrag(nextDrag);
@@ -469,17 +494,20 @@ export function SvgSketchCanvas({
     setDraftText("");
   };
 
+  const isDrawingMode = tool === "line-red" || tool === "line-green" || tool === "text";
   const lineCursor =
     tool === "line-red" || tool === "line-green"
       ? "crosshair"
       : tool === "text"
         ? "text"
-        : "default";
+        : tool === "pan"
+          ? "grab"
+          : "default";
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="relative flex min-h-full flex-col gap-2">
       {pendingTextPos ? (
-        <div className="flex flex-wrap items-center gap-2 rounded-lg border bg-background p-2 shadow-sm">
+        <div className="sticky top-0 left-0 z-10 flex items-center gap-1.5 rounded-lg border bg-background/95 p-1.5 shadow-md backdrop-blur">
           <span
             className="inline-block size-2.5 shrink-0 rounded-full"
             style={{ backgroundColor: COLOR_HEX[textColor] }}
@@ -496,22 +524,22 @@ export function SvgSketchCanvas({
               }
             }}
             placeholder={bi("ടെക്സ്റ്റ് ടൈപ്പ് ചെയ്യുക...", "Type note text...")}
-            className="h-8 flex-1"
+            className="h-8 flex-1 text-sm"
           />
-          <Button type="button" size="sm" className="h-8" onClick={commitText}>
+          <Button type="button" size="sm" className="h-8 shrink-0 px-2.5" onClick={commitText}>
             {bi("ചേർക്കുക", "Place")}
           </Button>
           <Button
             type="button"
             size="sm"
             variant="ghost"
-            className="h-8"
+            className="h-8 shrink-0 px-2"
             onClick={() => {
               setPendingTextPos(null);
               setDraftText("");
             }}
           >
-            {bi("റദ്ദാക്കുക", "Cancel")}
+            {bi("റദ്ദ്", "Cancel")}
           </Button>
         </div>
       ) : null}
@@ -530,11 +558,19 @@ export function SvgSketchCanvas({
         <svg
           ref={svgRef}
           viewBox={`0 0 ${viewBox.width} ${viewBox.height}`}
-          className="absolute inset-0 h-full w-full touch-none"
-          style={{ cursor: lineCursor }}
+          className={`absolute inset-0 h-full w-full ${
+            isDrawingMode || drag !== null
+              ? "touch-none"
+              : "touch-pan-x touch-pan-y"
+          }`}
+          style={{
+            cursor: lineCursor,
+            pointerEvents: tool === "pan" ? "none" : "auto",
+          }}
           onPointerDown={handleBackgroundPointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
           onPointerLeave={handlePointerUp}
           onContextMenu={(e) => {
             if (pendingStart) {
@@ -560,7 +596,7 @@ export function SvgSketchCanvas({
               <circle
                 cx={pendingStart.x}
                 cy={pendingStart.y}
-                r="4"
+                r="5"
                 fill={tool === "line-red" ? COLOR_HEX.red : COLOR_HEX.green}
               />
             </g>
@@ -584,7 +620,7 @@ export function SvgSketchCanvas({
                   d={d}
                   fill="none"
                   stroke="transparent"
-                  strokeWidth="14"
+                  strokeWidth="18"
                   style={{ cursor: tool === "select" ? "pointer" : lineCursor }}
                   onPointerDown={(e) => {
                     if (tool !== "select") return;
@@ -603,13 +639,29 @@ export function SvgSketchCanvas({
                 />
 
                 {isSelected && tool === "select" ? (
-                  <g>
+                  <g className="touch-none">
                     {line.cx !== undefined && line.cy !== undefined ? (
-                      <g pointerEvents="none" stroke={stroke} strokeWidth="0.9" strokeDasharray="3 3" opacity="0.6">
+                      <g
+                        pointerEvents="none"
+                        stroke={stroke}
+                        strokeWidth="0.9"
+                        strokeDasharray="3 3"
+                        opacity="0.6"
+                      >
                         <line x1={line.x1} y1={line.y1} x2={midX} y2={midY} />
                         <line x1={line.x2} y1={line.y2} x2={midX} y2={midY} />
                       </g>
                     ) : null}
+
+                    {/* Endpoint 1 */}
+                    <circle
+                      cx={line.x1}
+                      cy={line.y1}
+                      r="12"
+                      fill="transparent"
+                      style={{ cursor: "grab" }}
+                      onPointerDown={(e) => startHandleDrag(e, { kind: "line-p1", id: line.id })}
+                    />
                     <circle
                       cx={line.x1}
                       cy={line.y1}
@@ -617,8 +669,17 @@ export function SvgSketchCanvas({
                       fill="#ffffff"
                       stroke={stroke}
                       strokeWidth="2"
+                      pointerEvents="none"
+                    />
+
+                    {/* Endpoint 2 */}
+                    <circle
+                      cx={line.x2}
+                      cy={line.y2}
+                      r="12"
+                      fill="transparent"
                       style={{ cursor: "grab" }}
-                      onPointerDown={(e) => startHandleDrag(e, { kind: "line-p1", id: line.id })}
+                      onPointerDown={(e) => startHandleDrag(e, { kind: "line-p2", id: line.id })}
                     />
                     <circle
                       cx={line.x2}
@@ -627,10 +688,18 @@ export function SvgSketchCanvas({
                       fill="#ffffff"
                       stroke={stroke}
                       strokeWidth="2"
-                      style={{ cursor: "grab" }}
-                      onPointerDown={(e) => startHandleDrag(e, { kind: "line-p2", id: line.id })}
+                      pointerEvents="none"
                     />
+
                     {/* Curve control handle (drag to bend line into a curve) */}
+                    <circle
+                      cx={midX}
+                      cy={midY}
+                      r="14"
+                      fill="transparent"
+                      style={{ cursor: "move" }}
+                      onPointerDown={(e) => startHandleDrag(e, { kind: "line-curve", id: line.id })}
+                    />
                     <circle
                       cx={midX}
                       cy={midY}
@@ -638,8 +707,7 @@ export function SvgSketchCanvas({
                       fill={stroke}
                       stroke="#ffffff"
                       strokeWidth="2"
-                      style={{ cursor: "move" }}
-                      onPointerDown={(e) => startHandleDrag(e, { kind: "line-curve", id: line.id })}
+                      pointerEvents="none"
                     />
                   </g>
                 ) : null}
@@ -659,6 +727,7 @@ export function SvgSketchCanvas({
                 fontSize="11"
                 fontWeight="700"
                 fill={COLOR_HEX[item.color]}
+                className={tool === "select" ? "touch-none" : undefined}
                 style={{
                   cursor: tool === "select" ? "move" : lineCursor,
                   userSelect: "none",
