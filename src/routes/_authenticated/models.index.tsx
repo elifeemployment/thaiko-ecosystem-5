@@ -69,9 +69,10 @@ export const Route = createFileRoute("/_authenticated/models/")({
     if (search["view"] === "list") result.view = "list";
     return result;
   },
-  beforeLoad: ({ context }) => {
-    if (!canManageGarmentModels(context.me.roles)) throw redirect({ to: "/dashboard" });
+   beforeLoad: ({ context }) => {
+    if (!canViewGarmentModels(context.me.roles)) throw redirect({ to: "/dashboard" });
   },
+
   head: () => ({
     meta: pageMeta(
       "വസ്ത്ര മോഡലുകൾ (Garment Models) – THAIKO",
