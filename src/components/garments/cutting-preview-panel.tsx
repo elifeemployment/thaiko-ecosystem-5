@@ -798,7 +798,8 @@ export function CuttingPreviewPanel({
 
                   <button
                     type="button"
-                    onClick={() => openPiecePopup(calculatedPiece, diagramConfig, previewUrl)}
+                                       onClick={() => openPiecePopup(calculatedPiece, diagramConfig, svg, rawPreviewUrl)}
+
                     aria-label={bi(
                       `${calculatedPiece.nameMl} ഡയഗ്രം വലുതാക്കി കാണുക`,
                       `Expand ${calculatedPiece.code} diagram`,
