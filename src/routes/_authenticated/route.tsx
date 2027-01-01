@@ -204,16 +204,16 @@ function AuthenticatedLayout() {
       {items.length > 1 ? (
         <nav
           aria-label="Main"
-          className="fixed inset-x-0 bottom-0 z-20 grid auto-cols-fr grid-flow-col border-t bg-card md:hidden"
+          className="fixed inset-x-0 bottom-0 z-20 flex overflow-x-auto overscroll-x-contain border-t bg-card [scrollbar-width:none] md:hidden"
         >
           {items.map(({ to, icon: Icon, ml }) => (
             <Link
               key={to}
               to={to}
-              className="flex flex-col items-center gap-1 px-2 py-2.5 text-xs font-medium text-muted-foreground"
+              className="flex min-w-20 flex-1 shrink-0 flex-col items-center gap-1 px-3 py-2.5 text-xs font-medium whitespace-nowrap text-muted-foreground"
               activeProps={{ className: "text-primary" }}
             >
-              <Icon className="size-6" />
+              <Icon className="size-6 shrink-0" />
               {ml}
             </Link>
           ))}
