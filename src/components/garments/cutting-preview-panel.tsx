@@ -14,6 +14,19 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
+import {
+  EMPTY_SKETCH,
+  SvgSketchCanvas,
+  SvgSketchToolbar,
+  hasSketchContent,
+  injectSketchIntoSvg,
+  parseSvgViewBox,
+  type PieceSketch,
+  type SketchColor,
+  type SketchTool,
+} from "@/components/garments/svg-sketch-overlay";
+
+
 import { Field, SectionCard } from "@/components/garments/field";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
