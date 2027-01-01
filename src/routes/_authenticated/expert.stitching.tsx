@@ -691,15 +691,19 @@ function ExpertStitchingPage() {
               </Button>
             </div>
           ) : null}
-
           {/* Garment Models Overview */}
           <div className="space-y-3">
-            <div className="flex items-center gap-2">
-              <Layers className="size-4 text-primary" />
-              <h2 className="text-lg font-semibold text-foreground">
-                വസ്ത്ര മോഡലുകൾ (Garment Models)
-              </h2>
-              <Badge variant="secondary">{models.length}</Badge>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <Layers className="size-4 text-primary" />
+                <h2 className="text-lg font-semibold text-foreground">
+                  വസ്ത്ര മോഡലുകൾ (Garment Models)
+                </h2>
+                <Badge variant="secondary">{models.length}</Badge>
+              </div>
+              <Button asChild variant="outline" size="sm">
+                <Link to="/models">എല്ലാം കാണുക (View All Models)</Link>
+              </Button>
             </div>
             {models.length === 0 ? (
               <Card className="rounded-2xl">
@@ -712,24 +716,32 @@ function ExpertStitchingPage() {
                 {models.map((m) => {
                   const taskCount = modelTaskCounts.get(m.id) ?? 0;
                   return (
-                    <Card key={m.id} className="rounded-2xl">
-                      <CardContent className="flex items-center justify-between gap-3 pt-4 pb-4">
-                        <div className="min-w-0 space-y-0.5">
-                          <p className="truncate font-semibold text-foreground">{m.name}</p>
-                          <p className="text-xs text-muted-foreground">
-                            {m.code} · v{m.publishedVersion} · {m.category}
-                          </p>
-                        </div>
-                        <Badge variant={taskCount > 0 ? "default" : "outline"}>
-                          {taskCount} {taskCount === 1 ? "Work" : "Works"}
-                        </Badge>
-                      </CardContent>
-                    </Card>
+                    <Link
+                      key={m.id}
+                      to="/models/$modelId"
+                      params={{ modelId: m.id }}
+                      className="block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      <Card className="rounded-2xl transition-colors hover:bg-accent/50">
+                        <CardContent className="flex items-center justify-between gap-3 pt-4 pb-4">
+                          <div className="min-w-0 space-y-0.5">
+                            <p className="truncate font-semibold text-foreground">{m.name}</p>
+                            <p className="text-xs text-muted-foreground">
+                              {m.code} · v{m.publishedVersion} · {m.category}
+                            </p>
+                          </div>
+                          <Badge variant={taskCount > 0 ? "default" : "outline"}>
+                            {taskCount} {taskCount === 1 ? "Work" : "Works"}
+                          </Badge>
+                        </CardContent>
+                      </Card>
+                    </Link>
                   );
                 })}
               </div>
             )}
           </div>
+
 
           {/* New Orders (Available in your Panchayath) */}
           {showNewSection ? (
