@@ -6,7 +6,7 @@ import {
   validateCustomerInput,
   type CustomerRecord,
   type PanchayathOption,
-} from "./types";
+} from "./types"; 
 
 const samplePanchayath: PanchayathOption = {
   id: "p1",
