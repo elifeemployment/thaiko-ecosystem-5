@@ -187,6 +187,8 @@ export function ModelPreview({
           </div>
         </div>
       </TabsContent>
+{!customerOnly ? (
+  <>
 
               <TabsContent value="expert" className="mt-4 space-y-3">
         {(() => {
