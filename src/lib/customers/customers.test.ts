@@ -42,15 +42,16 @@ const sampleCustomers: CustomerRecord[] = [
 ];
 
 describe("customer permissions", () => {
-  it("allows only super_admin, admin and measurement_expert", () => {
+  it("allows only super_admin and admin", () => {
     expect(canManageCustomers(["super_admin"])).toBe(true);
     expect(canManageCustomers(["admin"])).toBe(true);
-    expect(canManageCustomers(["measurement_expert"])).toBe(true);
+    expect(canManageCustomers(["measurement_expert"])).toBe(false);
     expect(canManageCustomers(["fashion_designer"])).toBe(false);
     expect(canManageCustomers(["tailor"])).toBe(false);
     expect(canManageCustomers([])).toBe(false);
   });
 });
+
 
 describe("customer validation & filtering", () => {
   it("normalizes pasted mobile numbers", () => {
