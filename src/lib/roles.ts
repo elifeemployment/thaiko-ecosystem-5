@@ -47,10 +47,11 @@ export function wardNumbers(wardCount: number): number[] {
   if (!Number.isInteger(wardCount) || wardCount < 1) return [];
   return Array.from({ length: wardCount }, (_, index) => index + 1);
 }
-/** Super Admin, Admin, and Measurement Expert can manage customers. */
+/** Only Super Admin and Admin can manage customers. */
 export function canManageCustomers(roles: readonly AppRole[]): boolean {
-  return isAdminRole(roles) || roles.includes("measurement_expert");
+  return isAdminRole(roles);
 }
+
 
 /** Super Admin, Admin, and Measurement Expert can record measurements. */
 export function canRecordMeasurements(roles: readonly AppRole[]): boolean {
