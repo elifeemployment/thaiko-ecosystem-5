@@ -181,7 +181,8 @@ export function CuttingPreviewPanel({
 
   const [sketchesByPieceId, setSketchesByPieceId] = useState<Record<string, PieceSketch>>({});
   const [sketchHistoryByPieceId, setSketchHistoryByPieceId] = useState<Record<string, PieceSketch[]>>({});
-  const [sketchTool, setSketchTool] = useState<SketchTool>("select");
+    const [sketchTool, setSketchTool] = useState<SketchTool>("pan");
+
   const [sketchTextColor, setSketchTextColor] = useState<SketchColor>("red");
   const [selectedSketchId, setSelectedSketchId] = useState<string | null>(null);
 
@@ -193,6 +194,8 @@ export function CuttingPreviewPanel({
   ) => {
     setPopupZoom(1);
     setSelectedSketchId(null);
+        setSketchTool("pan");
+
     setSketchTool("select");
     setExpandedPiece({
       piece,
