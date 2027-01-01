@@ -75,7 +75,9 @@ function EditModelPage() {
             </div>
           </div>
         </div>
-        <ModelPreview model={model} />
+        <ModelPreview model={model} customerOnly />
+
+        
       </div>
     );
   }
