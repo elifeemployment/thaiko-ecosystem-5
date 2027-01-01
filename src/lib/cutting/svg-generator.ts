@@ -14,6 +14,8 @@ export interface SvgOptions {
   showPointScales?: boolean;
   /** Printable calibration square (1 inch or 5 cm) drawn at the diagram's scale. Default: true. */
   showCalibrationSquare?: boolean;
+  /** Scale rulers along the top and left edge of the piece, in the piece's unit. Default: false. */
+  showRulers?: boolean;
   /**
    * When true the SVG carries physical width/height (in / cm), so printing it at 100%
    * gives a true-size pattern. Use for downloads; on-screen previews stay in pixels.
@@ -690,12 +692,92 @@ function physicalSize(px: number, scale: number, unit: CalculatedPiece["unit"]):
   return `${(px / scale).toFixed(3)}${unit === "inch" ? "in" : "cm"}`;
 }
 
+/** Smallest step from the candidates that is at least `minPx` wide at this scale. */
+function rulerStep(scale: number, minPx: number, candidates: number[]): number {
+  for (const step of candidates) {
+    if (step * scale >= minPx) return step;
+  }
+  return candidates[candidates.length - 1] ?? 1;
+}
+
+/**
+ * Top and left scale rulers for a single piece. Zero is the piece's top-left cut corner,
+ * so a tick at N is N units (inch or cm) across or down the cut piece.
+ */
+function buildPieceRulers(
+  unit: string,
+  scale: number,
+  outerX: number,
+  outerY: number,
+  outerW: number,
+  outerH: number,
+  padding: number,
+  depth: number,
+): string[] {
+  const minor = rulerStep(scale, 4, [1, 2, 5, 10, 20, 50]);
+  const major = Math.max(rulerStep(scale, 24, [1, 2, 5, 10, 20, 50, 100]), minor);
+  const mid = major / 2;
+  const hasMid = Number.isInteger(mid / minor) && mid > minor;
+  const topY = outerY - padding + 2;
+  const leftX = outerX - padding + 2;
+  const topEdge = topY + depth;
+  const leftEdge = leftX + depth;
+  const out: string[] = [
+    `<g data-layer="piece-rulers" data-unit="${unit}" font-family="sans-serif">`,
+    `<g data-layer="ruler-top">`,
+    `<rect x="${fmt(outerX)}" y="${fmt(topY)}" width="${fmt(outerW)}" height="${depth}" fill="#f1f5f9" stroke="#94a3b8" stroke-width="0.8" />`,
+  ];
+  for (let u = 0; u * scale <= outerW + 0.5; u += minor) {
+    const isMajor = u % major === 0;
+    const isMid = !isMajor && hasMid && u % mid === 0;
+    const tick = isMajor ? 9 : isMid ? 6 : 3.5;
+    const x = outerX + u * scale;
+    out.push(
+      `<line x1="${fmt(x)}" y1="${fmt(topEdge - tick)}" x2="${fmt(x)}" y2="${fmt(topEdge)}" stroke="${isMajor ? "#0f172a" : "#64748b"}" stroke-width="${isMajor ? "0.9" : "0.6"}" />`,
+    );
+    if (isMajor) {
+      out.push(
+        `<text x="${fmt(x + (u === 0 ? 1.5 : 0))}" y="${fmt(topY + 8)}" font-size="7.5" font-weight="600" fill="#0f172a" text-anchor="${u === 0 ? "start" : "middle"}">${u}</text>`,
+      );
+    }
+  }
+  out.push(
+    `<text x="${fmt(outerX + outerW + 4)}" y="${fmt(topY + 12)}" font-size="7.5" font-weight="700" fill="#475569">${unit}</text>`,
+    `</g>`,
+    `<g data-layer="ruler-left">`,
+    `<rect x="${fmt(leftX)}" y="${fmt(outerY)}" width="${depth}" height="${fmt(outerH)}" fill="#f1f5f9" stroke="#94a3b8" stroke-width="0.8" />`,
+  );
+  for (let u = 0; u * scale <= outerH + 0.5; u += minor) {
+    const isMajor = u % major === 0;
+    const isMid = !isMajor && hasMid && u % mid === 0;
+    const tick = isMajor ? 9 : isMid ? 6 : 3.5;
+    const y = outerY + u * scale;
+    out.push(
+      `<line x1="${fmt(leftEdge - tick)}" y1="${fmt(y)}" x2="${fmt(leftEdge)}" y2="${fmt(y)}" stroke="${isMajor ? "#0f172a" : "#64748b"}" stroke-width="${isMajor ? "0.9" : "0.6"}" />`,
+    );
+    if (isMajor) {
+      out.push(
+        `<text x="${fmt(leftX + 10)}" y="${fmt(y + (u === 0 ? 7 : 2.5))}" font-size="7" font-weight="600" fill="#0f172a" text-anchor="end">${u}</text>`,
+      );
+    }
+  }
+  out.push(
+    `<text x="${fmt(leftX + depth / 2)}" y="${fmt(outerY + outerH + 10)}" font-size="7.5" font-weight="700" fill="#475569" text-anchor="middle">${unit}</text>`,
+    `</g>`,
+    `</g>`,
+  );
+  return out;
+}
+
 /**
  * Generates a deterministic SVG visual guide for a single calculated pattern piece.
  * Proportion-based shapes are guides only; a pattern expert must verify fit on sample fabric.
  */
 export function generatePieceSvg(piece: CalculatedPiece, options: SvgOptions = {}): string {
-  const padding = options.paddingPx ?? 56;
+  const showRulers = options.showRulers ?? false;
+  // Rulers sit in an extra margin outside the labels that surround the piece.
+  const rulerDepth = showRulers ? 20 : 0;
+  const padding = (options.paddingPx ?? 56) + rulerDepth;
   const maxW = options.maxWidthPx ?? 420;
   const maxH = options.maxHeightPx ?? 480;
   const showGrid = options.showGrid ?? false;
@@ -795,6 +877,10 @@ export function generatePieceSvg(piece: CalculatedPiece, options: SvgOptions = {
       parts.push(`<line x1="0" y1="${gy}" x2="${canvasW}" y2="${gy}" />`);
     }
     parts.push(`</g>`);
+  }
+
+  if (showRulers) {
+    parts.push(...buildPieceRulers(piece.unit, scale, outerX, outerY, outerW, outerH, padding, rulerDepth));
   }
 
   // Outer cut line (dashed, includes seam & hem allowances)
