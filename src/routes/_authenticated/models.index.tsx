@@ -39,6 +39,7 @@ import { bi } from "@/lib/bilingual";
 import {
   canApproveGarmentModels,
   canManageGarmentModels,
+  canViewGarmentModels,
   CATEGORIES,
   categoryOf,
   duplicateModel,
@@ -48,6 +49,7 @@ import {
   versionLabel,
   type GarmentModel,
 } from "@/lib/garment-models";
+
 import { deleteGarmentModel, upsertGarmentModel, useGarmentModels } from "@/lib/garment-store";
 import { sampleModels } from "@/lib/garment-sample-data";
 import { pageMeta } from "@/lib/head";
