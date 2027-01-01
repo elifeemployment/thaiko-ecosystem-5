@@ -123,8 +123,9 @@ function downloadPieceSvg(
   showPointScales: boolean,
   showRulers: boolean,
   diagramConfig: PatternDiagramConfig,
+  sketch?: PieceSketch,
 ) {
-  const svg = generatePieceSvg(piece, {
+  const baseSvg = generatePieceSvg(piece, {
     showGrid,
     includeDimensions,
     showPointScales,
@@ -133,6 +134,7 @@ function downloadPieceSvg(
     actualSize: true,
     diagramConfig,
   });
+  const svg = injectSketchIntoSvg(baseSvg, sketch);
   const blobUrl = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml;charset=utf-8" }));
   const link = document.createElement("a");
   link.href = blobUrl;
@@ -142,7 +144,6 @@ function downloadPieceSvg(
   link.remove();
   URL.revokeObjectURL(blobUrl);
 }
-
 
 
 
