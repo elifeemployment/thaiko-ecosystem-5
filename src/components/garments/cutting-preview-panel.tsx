@@ -831,28 +831,30 @@ const previewUrl = hasSketchContent(pieceSketch)
         </div>
       ) : null}
 
-      <Dialog
+            <Dialog
         open={expandedPiece !== null}
         onOpenChange={(open) => {
           if (!open) setExpandedPiece(null);
         }}
       >
-        <DialogContent className="flex max-h-[92vh] max-w-5xl flex-col gap-3 p-4 sm:p-6">
+        <DialogContent className="fixed inset-0 top-0 left-0 flex h-[100dvh] w-screen max-w-none translate-x-0 translate-y-0 flex-col gap-0 rounded-none border-0 p-0">
           {expandedPiece ? (
             <>
-              <DialogHeader className="flex flex-col gap-3 pr-8 sm:flex-row sm:items-center sm:justify-between">
-                <div className="min-w-0">
-                  <DialogTitle className="truncate">
+              <DialogHeader className="shrink-0 flex-row items-center justify-between gap-2 space-y-0 border-b bg-background px-3 py-2 pr-12 text-left">
+                <div className="min-w-0 flex-1">
+                  <DialogTitle className="truncate text-sm font-semibold">
                     {expandedPiece.piece.nameMl}{" "}
-                    <span className="text-muted-foreground">· {expandedPiece.piece.nameEn}</span>
+                    <span className="font-normal text-muted-foreground">
+                      · {expandedPiece.piece.nameEn}
+                    </span>
                   </DialogTitle>
-                  <p className="font-mono text-xs text-muted-foreground">
+                  <p className="truncate font-mono text-[11px] text-muted-foreground">
                     {expandedPiece.piece.code} · {expandedPiece.piece.unit}
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2">
-                  <div className="inline-flex items-center gap-1 rounded-md border bg-muted/40 p-1">
+                <div className="flex shrink-0 items-center gap-1">
+                  <div className="inline-flex items-center gap-0.5 rounded-md border bg-muted/40 p-0.5">
                     <Button
                       type="button"
                       size="icon"
@@ -864,9 +866,9 @@ const previewUrl = hasSketchContent(pieceSketch)
                         setPopupZoom((z) => Math.max(0.5, Number((z - 0.25).toFixed(2))))
                       }
                     >
-                      <ZoomOut className="size-4" />
+                      <ZoomOut className="size-3.5" />
                     </Button>
-                    <span className="min-w-12 text-center font-mono text-xs font-medium text-foreground">
+                    <span className="min-w-9 text-center font-mono text-[11px] font-medium text-foreground">
                       {Math.round(popupZoom * 100)}%
                     </span>
                     <Button
@@ -880,7 +882,7 @@ const previewUrl = hasSketchContent(pieceSketch)
                         setPopupZoom((z) => Math.min(3, Number((z + 0.25).toFixed(2))))
                       }
                     >
-                      <ZoomIn className="size-4" />
+                      <ZoomIn className="size-3.5" />
                     </Button>
                     <Button
                       type="button"
@@ -896,9 +898,12 @@ const previewUrl = hasSketchContent(pieceSketch)
 
                   <Button
                     type="button"
-                    size="sm"
+                    size="icon"
                     variant="outline"
-                                       onClick={() =>
+                    className="size-8"
+                    aria-label={bi("SVG ഡൗൺലോഡ് ചെയ്യുക", "Download SVG")}
+                    title={bi("SVG ഡൗൺലോഡ് ചെയ്യുക", "Download SVG")}
+                    onClick={() =>
                       downloadPieceSvg(
                         expandedPiece.piece,
                         showGrid,
@@ -909,30 +914,13 @@ const previewUrl = hasSketchContent(pieceSketch)
                         activeSketch,
                       )
                     }
-
                   >
-                    <Download className="size-4" /> {bi("ഡൗൺലോഡ്", "Download SVG")}
+                    <Download className="size-4" />
                   </Button>
                 </div>
               </DialogHeader>
-              <SvgSketchToolbar
-                tool={sketchTool}
-                onToolChange={setSketchTool}
-                textColor={sketchTextColor}
-                onTextColorChange={setSketchTextColor}
-                selectedLineIsCurved={Boolean(
-                  selectedLine && (selectedLine.cx !== undefined || selectedLine.cy !== undefined),
-                )}
-                hasSelection={selectedSketchId !== null}
-                canUndo={activeHistory.length > 0}
-                hasAnySketch={hasSketchContent(activeSketch)}
-                onStraightenSelected={handleStraightenSelected}
-                onDeleteSelected={handleDeleteSelected}
-                onUndo={handleUndoSketch}
-                onClear={handleClearSketch}
-              />
 
-              <div className="min-h-0 flex-1 overflow-auto rounded-lg border bg-white p-4">
+              <div className="min-h-0 flex-1 overflow-auto overscroll-contain bg-white p-2 sm:p-4">
                 <SvgSketchCanvas
                   previewUrl={expandedPiece.previewUrl}
                   alt={bi(
@@ -950,11 +938,27 @@ const previewUrl = hasSketchContent(pieceSketch)
                 />
               </div>
 
-            
+              <SvgSketchToolbar
+                tool={sketchTool}
+                onToolChange={setSketchTool}
+                textColor={sketchTextColor}
+                onTextColorChange={setSketchTextColor}
+                selectedLineIsCurved={Boolean(
+                  selectedLine && (selectedLine.cx !== undefined || selectedLine.cy !== undefined),
+                )}
+                hasSelection={selectedSketchId !== null}
+                canUndo={activeHistory.length > 0}
+                hasAnySketch={hasSketchContent(activeSketch)}
+                onStraightenSelected={handleStraightenSelected}
+                onDeleteSelected={handleDeleteSelected}
+                onUndo={handleUndoSketch}
+                onClear={handleClearSketch}
+              />
             </>
           ) : null}
         </DialogContent>
       </Dialog>
+
     </SectionCard>
   );
 }
