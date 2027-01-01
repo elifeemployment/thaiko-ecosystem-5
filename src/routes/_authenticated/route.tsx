@@ -1,9 +1,11 @@
 import { useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
 import { createFileRoute, Link, Outlet, redirect, useNavigate } from "@tanstack/react-router";
 
 import {
   LayoutDashboard,
   LogOut,
+  Menu,
   MapPin,
   Ruler,
   Shirt,
@@ -18,6 +20,14 @@ import {
 
 import { Brand } from "@/components/brand";
 import { Button } from "@/components/ui/button";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { supabase } from "@/integrations/supabase/client";
 import { canManageGarmentModels, canViewGarmentModels } from "@/lib/garment-models";
 import { resetGarmentModels } from "@/lib/garment-store";
@@ -131,6 +141,7 @@ function AuthenticatedLayout() {
   const navigate = useNavigate();
   const role = primaryRole(me.roles);
   const items = NAV.filter((item) => item.visibleTo(me.roles));
+  const [menuOpen, setMenuOpen] = useState(false);
 
   // Update handleSignOut
   async function handleSignOut() {
@@ -185,40 +196,57 @@ function AuthenticatedLayout() {
         {/* Phone top bar */}
         <header className="sticky top-0 z-20 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b bg-card/95 px-4 py-3 backdrop-blur-sm md:hidden">
           <Brand />
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleSignOut}
-            aria-label="ലോഗൗട്ട് (Sign out)"
-          >
-            <LogOut className="size-4" /> ലോഗൗട്ട്
-          </Button>
+          <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+            <SheetTrigger asChild>
+              <Button variant="outline" size="sm" aria-label="മെനു (Menu)">
+                <Menu className="size-5" /> മെനു
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right" className="flex w-[85vw] max-w-xs flex-col gap-0 p-0">
+              <SheetHeader className="border-b p-4 pr-12 text-left">
+                <SheetTitle className="truncate">{me.fullName || me.email}</SheetTitle>
+                <SheetDescription>{role ? ROLE_LABELS[role].ml : "—"}</SheetDescription>
+              </SheetHeader>
+              <nav aria-label="Main" className="flex flex-1 flex-col gap-1 overflow-y-auto p-3">
+                {items.map(({ to, icon: Icon, ml, en }) => (
+                  <Link
+                    key={to}
+                    to={to}
+                    onClick={() => setMenuOpen(false)}
+                    className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 rounded-xl px-3 py-3 text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+                    activeProps={{
+                      className:
+                        "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground",
+                    }}
+                  >
+                    <Icon className="size-5 shrink-0" />
+                    <span className="min-w-0 leading-tight">
+                      <span className="block font-semibold">{ml}</span>
+                      <span className="block text-xs opacity-75">{en}</span>
+                    </span>
+                  </Link>
+                ))}
+              </nav>
+              <div className="border-t p-3">
+                <Button
+                  variant="outline"
+                  className="w-full"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    void handleSignOut();
+                  }}
+                >
+                  <LogOut className="size-4" /> ലോഗൗട്ട് (Sign out)
+                </Button>
+              </div>
+            </SheetContent>
+          </Sheet>
         </header>
 
-        <main className="mx-auto w-full max-w-4xl px-4 pt-5 pb-28 md:px-8 md:pt-8 md:pb-10">
+        <main className="mx-auto w-full max-w-4xl px-4 pt-5 pb-10 md:px-8 md:pt-8 md:pb-10">
           <Outlet />
         </main>
       </div>
-
-      {/* Phone bottom menu */}
-      {items.length > 1 ? (
-        <nav
-          aria-label="Main"
-          className="fixed inset-x-0 bottom-0 z-20 flex overflow-x-auto overscroll-x-contain border-t bg-card [scrollbar-width:none] md:hidden"
-        >
-          {items.map(({ to, icon: Icon, ml }) => (
-            <Link
-              key={to}
-              to={to}
-              className="flex min-w-20 flex-1 shrink-0 flex-col items-center gap-1 px-3 py-2.5 text-xs font-medium whitespace-nowrap text-muted-foreground"
-              activeProps={{ className: "text-primary" }}
-            >
-              <Icon className="size-6 shrink-0" />
-              {ml}
-            </Link>
-          ))}
-        </nav>
-      ) : null}
     </div>
   );
 }
