@@ -3,7 +3,7 @@ import { Download, Maximize2, RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
 import { useMemo, useState } from "react"; 
 import {
   calculateMaterialLayout,
-  type FabricLayoutSheet,
+  type FabricLayoutSheet, 
   type FabricMode, 
 } from "@/lib/cutting/layout-engine"; 
 import { generateLayoutSvg } from "@/lib/cutting/layout-svg-generator";
