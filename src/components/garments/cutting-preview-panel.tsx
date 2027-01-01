@@ -947,17 +947,7 @@ const previewUrl = hasSketchContent(pieceSketch)
                 />
               </div>
 
-              <div className="min-h-0 flex-1 overflow-auto rounded-lg border bg-white p-4">
-                <img
-                  src={expandedPiece.previewUrl}
-                  alt={bi(
-                    expandedPiece.piece.nameMl,
-                    `${expandedPiece.piece.code} pattern diagram`,
-                  )}
-                  style={{ width: `${popupZoom * 100}%`, maxWidth: "none" }}
-                  className="mx-auto block h-auto"
-                />
-              </div>
+            
             </>
           ) : null}
         </DialogContent>
