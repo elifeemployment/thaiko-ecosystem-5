@@ -312,27 +312,30 @@ function ModelLibraryPage() {
           </div>
         </div>
 
-        <div role="group" aria-label={bi("നില", "Status")} className="flex flex-wrap gap-2">
-          {[{ id: "", ml: "എല്ലാം", en: "All" }, ...STATUSES].map((item) => {
-            const active = status === item.id;
-            return (
-              <button
-                key={item.id || ALL}
-                type="button"
-                aria-pressed={active}
-                onClick={() => apply({ ...currentFilters, status: item.id })}
-                className={cn(
-                  "rounded-full border px-3 py-1.5 text-sm font-medium transition-colors",
-                  active
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "bg-card text-muted-foreground hover:bg-accent",
-                )}
-              >
-                {item.ml} · {item.en}
-              </button>
-            );
-          })}
-        </div>
+               {canManage ? (
+          <div role="group" aria-label={bi("നില", "Status")} className="flex flex-wrap gap-2">
+            {[{ id: "", ml: "എല്ലാം", en: "All" }, ...STATUSES].map((item) => {
+              const active = status === item.id;
+              return (
+                <button
+                  key={item.id || ALL}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => apply({ ...currentFilters, status: item.id })}
+                  className={cn(
+                    "rounded-full border px-3 py-1.5 text-sm font-medium transition-colors",
+                    active
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "bg-card text-muted-foreground hover:bg-accent",
+                  )}
+                >
+                  {item.ml} · {item.en}
+                </button>
+              );
+            })}
+          </div>
+        ) : null}
+
       </div>
 
       {missingSamples.length > 0 && models.length <= 1 ? (
