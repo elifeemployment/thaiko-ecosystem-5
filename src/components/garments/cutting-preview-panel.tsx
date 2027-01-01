@@ -754,7 +754,12 @@ export function CuttingPreviewPanel({
                 diagramConfig,
               });
 
-              const previewUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+              const pieceSketch = sketchesByPieceId[calculatedPiece.pieceId] ?? EMPTY_SKETCH;
+const rawPreviewUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+const previewUrl = hasSketchContent(pieceSketch)
+  ? `data:image/svg+xml;charset=utf-8,${encodeURIComponent(injectSketchIntoSvg(svg, pieceSketch))}`
+  : rawPreviewUrl;
+
               return (
                 <article
                   key={calculatedPiece.pieceId}
