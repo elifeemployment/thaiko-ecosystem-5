@@ -5,7 +5,7 @@ import {
   calculateMaterialLayout,
   type FabricLayoutSheet,
   type FabricMode, 
-} from "@/lib/cutting/layout-engine";
+} from "@/lib/cutting/layout-engine"; 
 import { generateLayoutSvg } from "@/lib/cutting/layout-svg-generator";
 import {
   Dialog,
