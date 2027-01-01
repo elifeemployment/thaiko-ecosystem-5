@@ -1,11 +1,18 @@
-import { Download } from "lucide-react";
+import { Download, Maximize2, RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
+
 import { useMemo, useState } from "react";
 import {
   calculateMaterialLayout,
   type FabricLayoutSheet,
-  type FabricMode,
+  type FabricMode, 
 } from "@/lib/cutting/layout-engine";
 import { generateLayoutSvg } from "@/lib/cutting/layout-svg-generator";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 import { Field, SectionCard } from "@/components/garments/field";
 import { Badge } from "@/components/ui/badge";
@@ -101,12 +108,14 @@ function downloadPieceSvg(
   showGrid: boolean,
   includeDimensions: boolean,
   showPointScales: boolean,
+  showRulers: boolean,
   diagramConfig: PatternDiagramConfig,
 ) {
   const svg = generatePieceSvg(piece, {
     showGrid,
     includeDimensions,
     showPointScales,
+    showRulers,
     showCalibrationSquare: true,
     actualSize: true,
     diagramConfig,
@@ -120,6 +129,7 @@ function downloadPieceSvg(
   link.remove();
   URL.revokeObjectURL(blobUrl);
 }
+
 
 
 
@@ -147,6 +157,21 @@ export function CuttingPreviewPanel({
   }, [measurements]);
   const [showRulers, setShowRulers] = useState(true);
   const [showPointScales, setShowPointScales] = useState(true);
+  const [expandedPiece, setExpandedPiece] = useState<{
+    piece: CalculatedPiece;
+    diagramConfig: PatternDiagramConfig;
+    previewUrl: string;
+  } | null>(null);
+  const [popupZoom, setPopupZoom] = useState(1);
+
+  const openPiecePopup = (
+    piece: CalculatedPiece,
+    diagramConfig: PatternDiagramConfig,
+    previewUrl: string,
+  ) => {
+    setPopupZoom(1);
+    setExpandedPiece({ piece, diagramConfig, previewUrl });
+  };
 
   
   const [fabricMode, setFabricMode] = useState<FabricMode>("open");
@@ -614,7 +639,7 @@ export function CuttingPreviewPanel({
         </div>
       ) : null}
 
-      {result.pieces.length > 0 ? (
+           {result.pieces.length > 0 ? (
         <div>
           <h4 className="mb-2 font-semibold text-foreground">
             {bi("SVG ഡയഗ്രങ്ങൾ", "SVG Diagrams")}
@@ -629,57 +654,179 @@ export function CuttingPreviewPanel({
             {result.pieces.map((calculatedPiece) => {
               const diagramConfig =
                 pieces.find((piece) => piece.id === calculatedPiece.pieceId)?.diagramConfig ?? {};
-                           const svg = generatePieceSvg(calculatedPiece, {
+              const svg = generatePieceSvg(calculatedPiece, {
                 showGrid,
                 includeDimensions,
                 showPointScales,
+                showRulers,
                 showCalibrationSquare: true,
                 diagramConfig,
               });
 
               const previewUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
               return (
-                <article key={calculatedPiece.pieceId} className="min-w-0 rounded-xl border bg-background p-3">
+                <article
+                  key={calculatedPiece.pieceId}
+                  className="min-w-0 rounded-xl border bg-background p-3"
+                >
                   <div className="mb-3 flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <h5 className="truncate font-semibold text-foreground">
-                        {calculatedPiece.nameMl} <span className="text-muted-foreground">· {calculatedPiece.nameEn}</span>
+                        {calculatedPiece.nameMl}{" "}
+                        <span className="text-muted-foreground">· {calculatedPiece.nameEn}</span>
                       </h5>
-                      <p className="font-mono text-xs text-muted-foreground">{calculatedPiece.code}</p>
+                      <p className="font-mono text-xs text-muted-foreground">
+                        {calculatedPiece.code}
+                      </p>
                     </div>
                     <Button
                       type="button"
                       size="sm"
                       variant="outline"
                       className="shrink-0"
-                      aria-label={bi("SVG ഡൗൺലോഡ് ചെയ്യുക", `Download SVG for ${calculatedPiece.code}`)}
-                                           onClick={() =>
+                      aria-label={bi(
+                        "SVG ഡൗൺലോഡ് ചെയ്യുക",
+                        `Download SVG for ${calculatedPiece.code}`,
+                      )}
+                      onClick={() =>
                         downloadPieceSvg(
                           calculatedPiece,
                           showGrid,
                           includeDimensions,
                           showPointScales,
+                          showRulers,
                           diagramConfig,
                         )
                       }
-
                     >
                       <Download className="size-4" /> {bi("ഡൗൺലോഡ്", "Download SVG")}
                     </Button>
                   </div>
-                  <div className="flex min-h-64 items-center justify-center overflow-hidden rounded-lg border bg-white p-2">
+
+                  <button
+                    type="button"
+                    onClick={() => openPiecePopup(calculatedPiece, diagramConfig, previewUrl)}
+                    aria-label={bi(
+                      `${calculatedPiece.nameMl} ഡയഗ്രം വലുതാക്കി കാണുക`,
+                      `Expand ${calculatedPiece.code} diagram`,
+                    )}
+                    className="group relative flex min-h-64 w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-lg border bg-white p-2 text-left transition-colors hover:border-primary/60 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+                  >
                     <img
                       src={previewUrl}
                       alt={bi(calculatedPiece.nameMl, `${calculatedPiece.code} pattern diagram`)}
                       className="h-auto max-h-[34rem] w-full object-contain"
                     />
-                  </div>
+                    <span className="pointer-events-none absolute right-2 top-2 inline-flex items-center gap-1 rounded-md border bg-background/90 px-2 py-1 text-xs font-medium text-foreground shadow-sm opacity-90 transition-opacity group-hover:opacity-100">
+                      <Maximize2 className="size-3.5" />
+                      {bi("വലുതാക്കുക", "Expand")}
+                    </span>
+                  </button>
                 </article>
               );
             })}
           </div>
         </div>
       ) : null}
+
+      <Dialog
+        open={expandedPiece !== null}
+        onOpenChange={(open) => {
+          if (!open) setExpandedPiece(null);
+        }}
+      >
+        <DialogContent className="flex max-h-[92vh] max-w-5xl flex-col gap-3 p-4 sm:p-6">
+          {expandedPiece ? (
+            <>
+              <DialogHeader className="flex flex-col gap-3 pr-8 sm:flex-row sm:items-center sm:justify-between">
+                <div className="min-w-0">
+                  <DialogTitle className="truncate">
+                    {expandedPiece.piece.nameMl}{" "}
+                    <span className="text-muted-foreground">· {expandedPiece.piece.nameEn}</span>
+                  </DialogTitle>
+                  <p className="font-mono text-xs text-muted-foreground">
+                    {expandedPiece.piece.code} · {expandedPiece.piece.unit}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <div className="inline-flex items-center gap-1 rounded-md border bg-muted/40 p-1">
+                    <Button
+                      type="button"
+                      size="icon"
+                      variant="ghost"
+                      className="size-7"
+                      aria-label={bi("ചെറുതാക്കുക", "Zoom out")}
+                      disabled={popupZoom <= 0.5}
+                      onClick={() =>
+                        setPopupZoom((z) => Math.max(0.5, Number((z - 0.25).toFixed(2))))
+                      }
+                    >
+                      <ZoomOut className="size-4" />
+                    </Button>
+                    <span className="min-w-12 text-center font-mono text-xs font-medium text-foreground">
+                      {Math.round(popupZoom * 100)}%
+                    </span>
+                    <Button
+                      type="button"
+                      size="icon"
+                      variant="ghost"
+                      className="size-7"
+                      aria-label={bi("വലുതാക്കുക", "Zoom in")}
+                      disabled={popupZoom >= 3}
+                      onClick={() =>
+                        setPopupZoom((z) => Math.min(3, Number((z + 0.25).toFixed(2))))
+                      }
+                    >
+                      <ZoomIn className="size-4" />
+                    </Button>
+                    <Button
+                      type="button"
+                      size="icon"
+                      variant="ghost"
+                      className="size-7"
+                      aria-label={bi("സാധാരണ വലിപ്പം", "Reset zoom")}
+                      onClick={() => setPopupZoom(1)}
+                    >
+                      <RotateCcw className="size-3.5" />
+                    </Button>
+                  </div>
+
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() =>
+                      downloadPieceSvg(
+                        expandedPiece.piece,
+                        showGrid,
+                        includeDimensions,
+                        showPointScales,
+                        showRulers,
+                        expandedPiece.diagramConfig,
+                      )
+                    }
+                  >
+                    <Download className="size-4" /> {bi("ഡൗൺലോഡ്", "Download SVG")}
+                  </Button>
+                </div>
+              </DialogHeader>
+
+              <div className="min-h-0 flex-1 overflow-auto rounded-lg border bg-white p-4">
+                <img
+                  src={expandedPiece.previewUrl}
+                  alt={bi(
+                    expandedPiece.piece.nameMl,
+                    `${expandedPiece.piece.code} pattern diagram`,
+                  )}
+                  style={{ width: `${popupZoom * 100}%`, maxWidth: "none" }}
+                  className="mx-auto block h-auto"
+                />
+              </div>
+            </>
+          ) : null}
+        </DialogContent>
+      </Dialog>
     </SectionCard>
   );
 }
