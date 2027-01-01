@@ -327,7 +327,10 @@ export function ModelPreview({
             </ul>
           )}
         </TabsContent>
+      </Tabs>        </>
+      ) : null}
       </Tabs>
+
     </div>
   );
 }
