@@ -86,25 +86,27 @@ export function ModelPreview({
         </div>
       ) : null}
 
-      <Tabs defaultValue="customer">
-        <TabsList className="grid h-auto w-full grid-cols-4">
-          <TabsTrigger value="customer" className={TAB_CLASS}>
-            <span>ഉപഭോക്താവ്</span>
-            <span className="text-xs font-normal">Customer</span>
-          </TabsTrigger>
-          <TabsTrigger value="expert" className={TAB_CLASS}>
-            <span>അളവ് വിദഗ്ധൻ</span>
-            <span className="text-xs font-normal">Measurement Expert</span>
-          </TabsTrigger>
-          <TabsTrigger value="tailor" className={TAB_CLASS}>
-            <span>ടെയ്‌ലർ</span>
-            <span className="text-xs font-normal">Tailor</span>
-          </TabsTrigger>
-          <TabsTrigger value="history" className={TAB_CLASS}>
-            <span>ചരിത്രം</span>
-            <span className="text-xs font-normal">History</span>
-          </TabsTrigger>
-        </TabsList>
+           <Tabs defaultValue="customer">
+        {!customerOnly ? (
+          <TabsList className="grid h-auto w-full grid-cols-4">
+            <TabsTrigger value="customer" className={TAB_CLASS}>
+              <span>ഉപഭോക്താവ്</span>
+              <span className="text-xs font-normal">Customer</span>
+            </TabsTrigger>
+            <TabsTrigger value="expert" className={TAB_CLASS}>
+              <span>അളവ് വിദഗ്ധൻ</span>
+              <span className="text-xs font-normal">Measurement Expert</span>
+            </TabsTrigger>
+            <TabsTrigger value="tailor" className={TAB_CLASS}>
+              <span>ടെയ്‌ലർ</span>
+              <span className="text-xs font-normal">Tailor</span>
+            </TabsTrigger>
+            <TabsTrigger value="history" className={TAB_CLASS}>
+              <span>ചരിത്രം</span>
+              <span className="text-xs font-normal">History</span>
+            </TabsTrigger>
+          </TabsList>
+        ) : null}
 
 
       <TabsContent value="customer" className="mt-4">
