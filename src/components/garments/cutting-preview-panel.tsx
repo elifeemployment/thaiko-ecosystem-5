@@ -780,14 +780,16 @@ export function CuttingPreviewPanel({
                         `Download SVG for ${calculatedPiece.code}`,
                       )}
                       onClick={() =>
-                        downloadPieceSvg(
+                                               downloadPieceSvg(
                           calculatedPiece,
                           showGrid,
                           includeDimensions,
                           showPointScales,
                           showRulers,
                           diagramConfig,
+                          pieceSketch,
                         )
+
                       }
                     >
                       <Download className="size-4" /> {bi("ഡൗൺലോഡ്", "Download SVG")}
