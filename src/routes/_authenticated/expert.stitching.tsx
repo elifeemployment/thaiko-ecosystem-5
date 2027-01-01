@@ -63,6 +63,7 @@ import {
   type CollectionMethod,
   type ExpertBookingOptions,
   type ExpertMeasurementPoint,
+  type ExpertModelSummary,
   type ExpertModelImages,
   type PanchayathStaffOption,
   type StitchingBookingView,
@@ -1323,12 +1324,12 @@ function ExpertStitchingPage() {
                   stitchingPrice.trim() !== "" && Number.isFinite(priceNum) && priceNum >= 0
                     ? priceNum
                     : 0;
-                const qty = Math.max(1, activeBooking.quantity ?? 1);
+                const qty = Math.max(1, activeBooking?.quantity ?? 1);
                 const addCharge =
                   pricingModel?.additionalCharge && pricingModel.additionalCharge > 0
                     ? pricingModel.additionalCharge
-                    : Number(activeBooking.additionalCharges ?? 0);
-                const collectionCharge = Number(activeBooking.collectionCharge ?? 0);
+                    : Number(activeBooking?.additionalCharges ?? 0);
+                const collectionCharge = Number(activeBooking?.collectionCharge ?? 0);
                 const estimatedTotal = validPrice * qty + addCharge + collectionCharge;
 
                 return (
@@ -1653,7 +1654,7 @@ function ExpertStitchingPage() {
             {/* Smart Cutting Preview & Verify Drawing Dialog */}
       <BookingCuttingDialog
         bookingId={cuttingBooking?.id ?? null}
-        bookingNumber={cuttingBooking?.bookingNumber}
+        {...(cuttingBooking ? { bookingNumber: cuttingBooking.bookingNumber } : {})}
         open={Boolean(cuttingBooking)}
         onOpenChange={(o) => {
           if (!o) setCuttingBooking(null);

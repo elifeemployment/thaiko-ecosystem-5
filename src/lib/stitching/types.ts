@@ -219,6 +219,10 @@ export interface StitchingBookingView {
   assignedTailorName?: string | null;
   tailorAssignedBy?: string | null;
   tailorAssignedAt?: string | null;
+  cuttingVerifiedAt?: string | null;
+  cuttingVerifiedBy?: string | null;
+  cuttingVerifiedNote?: string | null;
+  cuttingDiagramConfig?: StitchingJsonObject | null;
 
   createdAt: string;
   updatedAt: string;
@@ -440,7 +444,7 @@ export interface ExpertBookingOptions {
     unit: string;
     status: string;
     measuredAt: string;
-    values: Record<string, unknown>;
+    values: StitchingJsonObject;
     notes: string | null;
   }>;
 }

@@ -186,9 +186,7 @@ export type GarmentModel = {
   history: VersionEntry[];
   createdAt: string;
   updatedAt: string;
-    production: Production;
   pricing?: ModelPricing;
-  status: ModelStatus;
 
 };
 

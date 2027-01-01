@@ -19,7 +19,7 @@ export interface SvgOptions {
    * gives a true-size pattern. Use for downloads; on-screen previews stay in pixels.
    */
   actualSize?: boolean;
-  diagramConfig?: PatternDiagramConfig;
+  diagramConfig?: PatternDiagramConfig | undefined;
 }
 
 export interface PointScale {
@@ -984,7 +984,7 @@ export function buildPieceShapePaths(
     widthPx: number;
     heightPx: number;
     scalePxPerUnit: number;
-    diagramConfig?: PatternDiagramConfig;
+    diagramConfig?: PatternDiagramConfig | undefined;
   },
 ): PieceShapePaths {
   const silhouette = resolveSilhouette(piece.pieceType, options.diagramConfig?.silhouette);

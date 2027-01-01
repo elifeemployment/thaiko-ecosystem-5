@@ -281,7 +281,7 @@ function TailorStitchingPage() {
       {/* Measurements & Verified Cutting Drawing Viewer */}
       <BookingCuttingDialog
         bookingId={drawingBooking?.id ?? null}
-        bookingNumber={drawingBooking?.bookingNumber}
+        {...(drawingBooking ? { bookingNumber: drawingBooking.bookingNumber } : {})}
         open={Boolean(drawingBooking)}
         onOpenChange={(o) => !o && setDrawingBooking(null)}
         canVerify={false}
