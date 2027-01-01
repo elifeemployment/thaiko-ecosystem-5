@@ -207,7 +207,7 @@ export function CuttingPreviewPanel({
     return values;
   });
   const [outputUnit, setOutputUnit] = useState<AllowanceUnit>(settings.easeUnit);
-  const [showGrid, setShowGrid] = useState(false);
+ const [showGrid, setShowGrid] = useState(true);
   const [includeDimensions, setIncludeDimensions] = useState(true);
 
   const measurementUnit = measurementFields[0]?.unit ?? settings.easeUnit;
