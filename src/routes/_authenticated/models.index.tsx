@@ -398,7 +398,8 @@ function ModelLibraryPage() {
               {viewing ? `${viewing.code} · ${versionLabel(viewing)}` : ""}
             </DialogDescription>
           </DialogHeader>
-          {viewing ? <ModelPreview model={viewing} /> : null}
+                   {viewing ? <ModelPreview model={viewing} customerOnly={!canManage} /> : null}
+
         </DialogContent>
       </Dialog>
 
