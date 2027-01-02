@@ -326,7 +326,7 @@ function ModelLibraryPage() {
           </div>
         </div>
 
-               {canManage ? (
+               {canCreate ? (
           <div role="group" aria-label={bi("നില", "Status")} className="flex flex-wrap gap-2">
             {[{ id: "", ml: "എല്ലാം", en: "All" }, ...STATUSES].map((item) => {
               const active = status === item.id;
