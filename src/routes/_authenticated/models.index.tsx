@@ -134,7 +134,8 @@ function ModelLibraryPage() {
   const [returnBusy, setReturnBusy] = useState(false);
 
   const category = search.category ?? "";
-  const status = canManage ? (search.status ?? "") : "";
+   const status = canCreate ? (search.status ?? "") : "";
+
   const listView = search.view === "list";
 
   function apply(next: { q: string; category: string; status: string; list: boolean }) {
