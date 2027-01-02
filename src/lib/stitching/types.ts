@@ -272,6 +272,8 @@ export interface StitchingModelOption {
   publishedVersion: number;
   basePrice: number | null;
   additionalCharge: number;
+  isPaidModel?: boolean;
+  modelPurchaseCharge?: number;
 }
 
 export interface StitchingMeasurementOption {
