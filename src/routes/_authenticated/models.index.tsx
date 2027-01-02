@@ -46,6 +46,7 @@ import {
 
   categoryOf,
   duplicateModel,
+   normalizeModelPricing,
   publishModel,
   saveAsDraft,
   STATUSES,
