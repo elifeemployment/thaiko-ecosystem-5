@@ -492,24 +492,38 @@ function StaffStitchingBookingDetailPage() {
           <CardHeader>
             <CardTitle className="text-base">വില വിവരങ്ങൾ (Pricing Snapshot)</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-2 text-sm">
-            <div className="flex justify-between">
-              <span className="text-muted-foreground">തയ്യൽ നിരക്ക് (Stitching Price)</span>
-              <span>{formatInr(booking.stitchingPrice)}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-muted-foreground">കളക്ഷൻ ചാർജ് (Collection Charge)</span>
-              <span>{formatInr(booking.collectionCharge)}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-muted-foreground">മറ്റു നിരക്കുകൾ (Additional)</span>
-              <span>{formatInr(booking.additionalCharges)}</span>
-            </div>
-            <div className="flex justify-between border-t pt-2 text-base font-bold">
-              <span>ആകെ തുക (Total)</span>
-              <span>{formatInr(booking.totalAmount)}</span>
-            </div>
+                   <CardContent className="space-y-2 text-sm">
+            {(() => {
+              const snapshot = booking.pricingSnapshot as Record<string, unknown> | null;
+              const modelCharge = Number(snapshot?.["model_purchase_charge"] ?? 0);
+              const isPaid = snapshot?.["is_paid_model"] === true && modelCharge > 0;
+              return (
+                <>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">തയ്യൽ നിരക്ക് (Stitching Price)</span>
+                    <span>{formatInr(booking.stitchingPrice)}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">മോഡൽ ചാർജ് (Model Charge)</span>
+                    <span>{isPaid ? formatInr(modelCharge) : "സൗജന്യം (Free)"}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">കളക്ഷൻ ചാർജ് (Collection Charge)</span>
+                    <span>{formatInr(booking.collectionCharge)}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">മറ്റു നിരക്കുകൾ (Additional)</span>
+                    <span>{formatInr(booking.additionalCharges)}</span>
+                  </div>
+                  <div className="flex justify-between border-t pt-2 text-base font-bold">
+                    <span>ആകെ തുക (Total)</span>
+                    <span>{formatInr(booking.totalAmount)}</span>
+                  </div>
+                </>
+              );
+            })()}
           </CardContent>
+
         </Card>
       </div>
 
