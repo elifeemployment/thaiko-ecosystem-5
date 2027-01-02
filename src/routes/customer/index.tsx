@@ -57,7 +57,7 @@ const HOW_THAIKO_STEPS = [
     titleMl: "വിദഗ്ധ തയ്യൽ",
     titleEn: "Expert Stitching",
     description:
-      "A selected THAIKO tailor from the customer's local area stitches the outfit according to the confirmed measurements and selected design.",
+      "നിങ്ങളുടെ പരിസരത്തുള്ള THAIKO-യുടെ തിരഞ്ഞെടുത്ത ടെയ്‌ലർ നിങ്ങളുടെ അളവിനും ഡിസൈനിനും അനുസരിച്ച് വസ്ത്രം തുന്നും.",
     imageUrl:
       "https://phtmrbtnbswxxbttbaeo.supabase.co/storage/v1/object/public/How%20THAIKO%20Works/03.jpg",
     imageAlt: "Local THAIKO tailor stitching a custom outfit",
