@@ -67,7 +67,7 @@ const HOW_THAIKO_STEPS = [
     titleMl: "വീട്ടുപടിക്കൽ ഡെലിവറി",
     titleEn: "Doorstep Delivery",
     description:
-      "Once stitching is complete, the finished outfit is delivered to the customer's home.",
+      "തയ്യൽ പൂർത്തിയായ വസ്ത്രം നിങ്ങളുടെ വീട്ടിലെത്തിച്ചു നൽകും.",
     imageUrl:
       "https://phtmrbtnbswxxbttbaeo.supabase.co/storage/v1/object/public/How%20THAIKO%20Works/04.webp",
     imageAlt: "Finished THAIKO outfit delivered to the doorstep",
