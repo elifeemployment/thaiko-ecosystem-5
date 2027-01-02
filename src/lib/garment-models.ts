@@ -234,7 +234,9 @@ export function canApproveGarmentModels(roles: readonly AppRole[]): boolean {
 
 
 /** Next free code for a category, such as THK-CHU-0004. */canApproveGarmentModels
+/** Next free code for a category, such as THK-CHU-0004. */
 export function generateModelCode(category: CategoryId, existingCodes: readonly string[]): string {
+
   const prefix = `THK-${categoryOf(category).codePrefix}-`;
   const highest = existingCodes
     .filter((code) => code.startsWith(prefix))
