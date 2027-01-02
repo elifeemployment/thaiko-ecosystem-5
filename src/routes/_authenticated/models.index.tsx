@@ -93,6 +93,8 @@ function ModelLibraryPage() {
   const { me } = Route.useRouteContext();
    const canManage = canManageGarmentModels(me.roles);
   const canApprove = canApproveGarmentModels(me.roles);
+    const canCreate = canCreateGarmentModels(me.roles);
+
   const models = useGarmentModels();
   const [categoryOptions, setCategoryOptions] = useState<{ id: string; en: string; ml: string }[]>(
     CATEGORIES.map((item) => ({ id: item.id, en: item.en, ml: item.ml })),
