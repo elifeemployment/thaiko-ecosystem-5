@@ -142,12 +142,17 @@ function ProductMiniCard({ product }: { product: CatalogueProduct }) {
               <Package className="size-10 opacity-40" />
             </div>
           )}
-          <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-            {hasDiscount ? (
+                   <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+            {!product.inStock ? (
+              <Badge variant="destructive" className="text-xs">
+                സ്റ്റോക്കില്ല (Out of Stock)
+              </Badge>
+            ) : hasDiscount ? (
               <Badge variant="default" className="text-xs">
                 ഓഫർ (Offer)
               </Badge>
             ) : null}
+
             {product.stitchingEligible ? (
               <Badge variant="secondary" className="text-xs">
                 <Scissors className="mr-1 size-3" />
