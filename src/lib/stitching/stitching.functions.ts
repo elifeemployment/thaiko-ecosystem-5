@@ -1852,20 +1852,26 @@ export const completeExpertMeasurement = createServerFn({ method: "POST" })
         .maybeSingle();
       const modelPricing = readModelPricing(finalModelRow?.data);
 
-      const qty = Math.max(1, Number(booking.quantity ?? 1));
+            const qty = Math.max(1, Number(booking.quantity ?? 1));
       const collectionCharge = Number(booking.collection_charge ?? 0);
+      const modelPurchaseCharge = modelPricing.isPaidModel ? modelPricing.modelPurchaseCharge : 0;
       const additionalCharges =
         modelPricing.additionalCharge > 0
           ? modelPricing.additionalCharge
           : Number(booking.additional_charges ?? 0);
       const totalAmount =
-        Number(data.stitchingPrice) * qty + collectionCharge + additionalCharges;
+        Number(data.stitchingPrice) * qty +
+        modelPurchaseCharge +
+        collectionCharge +
+        additionalCharges;
 
       const existingSnapshot = isJsonRecord(booking.pricing_snapshot) ? booking.pricing_snapshot : {};
       const nextSnapshot = {
         ...existingSnapshot,
         source: modelPricing.basePrice != null ? "model_pricing" : "expert_manual",
         model_base_stitching_price: modelPricing.basePrice,
+        is_paid_model: modelPricing.isPaidModel,
+        model_purchase_charge: modelPurchaseCharge,
         stitching_price: Number(data.stitchingPrice),
         additional_charges: additionalCharges,
         collection_charge: collectionCharge,
