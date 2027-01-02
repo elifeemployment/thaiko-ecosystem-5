@@ -291,7 +291,8 @@ function MeasurementsPage() {
               </thead>
               <tbody className="divide-y">
                 {filteredRows.map((row) => {
-                  const statusLabel = MEASUREMENT_STATUS_LABELS[row.status];
+                  const statusLabel: { ml: string; en: string } | undefined =
+                    MEASUREMENT_STATUS_LABELS[row.status];
                   return (
                     <tr key={row.id} className="hover:bg-muted/30">
                       <td className="px-4 py-3">
@@ -309,7 +310,7 @@ function MeasurementsPage() {
                         <span
                           className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${statusBadgeClass(row.status)}`}
                         >
-                          {statusLabel.ml} ({statusLabel.en})
+                          {statusLabel ? `${statusLabel.ml} (${statusLabel.en})` : String(row.status)}
                         </span>
                       </td>
                       <td className="px-4 py-3 text-muted-foreground">
