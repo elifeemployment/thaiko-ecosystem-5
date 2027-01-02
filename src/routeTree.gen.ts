@@ -18,6 +18,7 @@ import { Route as AuthenticatedDashboardRouteImport } from './routes/_authentica
 import { Route as AuthenticatedLocationsRouteImport } from './routes/_authenticated/locations'
 import { Route as AuthenticatedMeasurementsRouteImport } from './routes/_authenticated/measurements'
 import { Route as AuthenticatedOrdersRouteImport } from './routes/_authenticated/orders'
+import { Route as AuthenticatedPostersRouteImport } from './routes/_authenticated/posters'
 import { Route as AuthenticatedProductsRouteImport } from './routes/_authenticated/products'
 import { Route as AuthenticatedStaffRouteImport } from './routes/_authenticated/staff'
 import { Route as CustomerIndexRouteImport } from './routes/customer/index'
@@ -87,6 +88,11 @@ const AuthenticatedMeasurementsRoute =
 const AuthenticatedOrdersRoute = AuthenticatedOrdersRouteImport.update({
   id: '/orders',
   path: '/orders',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPostersRoute = AuthenticatedPostersRouteImport.update({
+  id: '/posters',
+  path: '/posters',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedProductsRoute = AuthenticatedProductsRouteImport.update({
@@ -235,6 +241,7 @@ export interface FileRoutesByFullPath {
   '/locations': typeof AuthenticatedLocationsRoute
   '/measurements': typeof AuthenticatedMeasurementsRoute
   '/orders': typeof AuthenticatedOrdersRoute
+  '/posters': typeof AuthenticatedPostersRoute
   '/products': typeof AuthenticatedProductsRoute
   '/staff': typeof AuthenticatedStaffRoute
   '/customer/account': typeof CustomerAccountRoute
@@ -270,6 +277,7 @@ export interface FileRoutesByTo {
   '/locations': typeof AuthenticatedLocationsRoute
   '/measurements': typeof AuthenticatedMeasurementsRoute
   '/orders': typeof AuthenticatedOrdersRoute
+  '/posters': typeof AuthenticatedPostersRoute
   '/products': typeof AuthenticatedProductsRoute
   '/staff': typeof AuthenticatedStaffRoute
   '/customer/account': typeof CustomerAccountRoute
@@ -307,6 +315,7 @@ export interface FileRoutesById {
   '/_authenticated/locations': typeof AuthenticatedLocationsRoute
   '/_authenticated/measurements': typeof AuthenticatedMeasurementsRoute
   '/_authenticated/orders': typeof AuthenticatedOrdersRoute
+  '/_authenticated/posters': typeof AuthenticatedPostersRoute
   '/_authenticated/products': typeof AuthenticatedProductsRoute
   '/_authenticated/staff': typeof AuthenticatedStaffRoute
   '/customer/account': typeof CustomerAccountRoute
@@ -344,6 +353,7 @@ export interface FileRouteTypes {
     | '/locations'
     | '/measurements'
     | '/orders'
+    | '/posters'
     | '/products'
     | '/staff'
     | '/customer/account'
@@ -379,6 +389,7 @@ export interface FileRouteTypes {
     | '/locations'
     | '/measurements'
     | '/orders'
+    | '/posters'
     | '/products'
     | '/staff'
     | '/customer/account'
@@ -415,6 +426,7 @@ export interface FileRouteTypes {
     | '/_authenticated/locations'
     | '/_authenticated/measurements'
     | '/_authenticated/orders'
+    | '/_authenticated/posters'
     | '/_authenticated/products'
     | '/_authenticated/staff'
     | '/customer/account'
@@ -523,6 +535,13 @@ declare module '@tanstack/react-router' {
       path: '/orders'
       fullPath: '/orders'
       preLoaderRoute: typeof AuthenticatedOrdersRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/posters': {
+      id: '/_authenticated/posters'
+      path: '/posters'
+      fullPath: '/posters'
+      preLoaderRoute: typeof AuthenticatedPostersRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/products': {
@@ -710,6 +729,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedLocationsRoute: typeof AuthenticatedLocationsRoute
   AuthenticatedMeasurementsRoute: typeof AuthenticatedMeasurementsRoute
   AuthenticatedOrdersRoute: typeof AuthenticatedOrdersRoute
+  AuthenticatedPostersRoute: typeof AuthenticatedPostersRoute
   AuthenticatedProductsRoute: typeof AuthenticatedProductsRoute
   AuthenticatedStaffRoute: typeof AuthenticatedStaffRoute
   AuthenticatedExpertStitchingRoute: typeof AuthenticatedExpertStitchingRoute
@@ -730,6 +750,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedLocationsRoute: AuthenticatedLocationsRoute,
   AuthenticatedMeasurementsRoute: AuthenticatedMeasurementsRoute,
   AuthenticatedOrdersRoute: AuthenticatedOrdersRoute,
+  AuthenticatedPostersRoute: AuthenticatedPostersRoute,
   AuthenticatedProductsRoute: AuthenticatedProductsRoute,
   AuthenticatedStaffRoute: AuthenticatedStaffRoute,
   AuthenticatedExpertStitchingRoute: AuthenticatedExpertStitchingRoute,

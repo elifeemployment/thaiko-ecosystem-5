@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 
 import { StorefrontShell } from "@/components/customer/storefront-shell";
-import heroImage from "@/assets/hero/thaiko-storefront-hero.webp.asset.json";
+import { PosterCarousel } from "@/components/customer/poster-carousel";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -367,59 +367,31 @@ function CustomerStorefrontHome() {
 
   return (
     <StorefrontShell>
-      {/* Hero */}
-      <section className="relative isolate overflow-hidden border-b border-border bg-primary text-primary-foreground">
-        <img
-          src={heroImage.url}
-          alt=""
-          width={2736}
-          height={1536}
-          fetchPriority="high"
-          decoding="async"
-          className="absolute inset-0 size-full object-cover object-[68%_center] opacity-70 sm:object-center sm:opacity-85"
-        />
-        <div className="absolute inset-0 bg-linear-to-r from-primary/95 via-primary/80 to-primary/45" />
-        <div className="relative mx-auto flex min-h-[500px] max-w-6xl flex-col justify-center gap-5 px-4 py-14 sm:min-h-[560px] sm:px-6 sm:py-20">
-          <Badge
-            variant="secondary"
-            className="w-fit bg-background/15 text-primary-foreground backdrop-blur"
-          >
-            <Sparkles className="mr-1.5 size-3.5 text-gold" />
-            തയ്യൽ നിങ്ങളുടെ വീട്ടുപടിക്കൽ (Tailor on Your Door Steps)
-          </Badge>
-          <h1 className="max-w-2xl text-balance text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
-            അഴകാർന്ന വസ്ത്രങ്ങളും കസ്റ്റം തയ്യലും ഒരിടത്ത്
-          </h1>
-          <p className="max-w-lg text-base text-primary-foreground/90 sm:text-lg">
-            തിരഞ്ഞെടുത്ത തുണികളും വസ്ത്രങ്ങളും വാങ്ങൂ, അല്ലെങ്കിൽ നിങ്ങളുടെ
-            തുണിയിൽ വിദഗ്ധ തയ്യൽ വീട്ടിൽ നിന്ന് ബുക്ക് ചെയ്യൂ. (Shop curated
-            fabrics and outfits, or book custom stitching with your own fabric.)
-          </p>
-          <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap">
-            <Button
-              asChild
-              size="lg"
-              variant="secondary"
-              className="w-full rounded-full sm:w-auto"
-            >
-              <Link to="/customer/products">
-                <ShoppingBag className="mr-2 size-4" />
-                ഷോപ്പ് ചെയ്യുക (Shop Now)
-              </Link>
-            </Button>
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="w-full rounded-full border-primary-foreground/40 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground sm:w-auto"
-            >
-              <Link to="/customer/stitching">
-                <Scissors className="mr-2 size-4" />
-                തയ്യൽ ബുക്ക് ചെയ്യുക (Book Stitching)
-              </Link>
-            </Button>
-          </div>
-        </div>
+      {/* Posters managed from the admin panel */}
+      <PosterCarousel />
+
+      {/* Book Stitching */}
+      <section className="mx-auto max-w-6xl px-4 pt-6 sm:px-6 sm:pt-8">
+        <Link
+          to="/customer/stitching"
+          className="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 rounded-3xl bg-linear-to-br from-primary via-primary/90 to-gold p-5 text-primary-foreground shadow-lg transition-transform hover:-translate-y-0.5 focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring sm:max-w-xl sm:p-6"
+        >
+          <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-background/20 backdrop-blur-sm">
+            <Scissors className="size-7" aria-hidden="true" />
+          </span>
+          <span className="min-w-0">
+            <span className="block text-lg font-bold leading-tight sm:text-xl">
+              തയ്യൽ ബുക്ക് ചെയ്യുക
+            </span>
+            <span className="block text-sm font-medium opacity-90">Book Stitching</span>
+            <span className="mt-1 block text-xs opacity-85 sm:text-sm">
+              നിങ്ങളുടെ തുണിയിൽ വീട്ടുപടിക്കൽ തയ്യൽ (Doorstep stitching with your fabric)
+            </span>
+          </span>
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-background text-primary transition-transform group-hover:translate-x-0.5">
+            <ArrowRight className="size-5" aria-hidden="true" />
+          </span>
+        </Link>
       </section>
 
            {/* Shop by Category */}

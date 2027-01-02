@@ -3,6 +3,7 @@ import { useState } from "react";
 import { createFileRoute, Link, Outlet, redirect, useNavigate } from "@tanstack/react-router";
 
 import {
+  Images,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -72,6 +73,7 @@ const NAV: {
     | "/orders"
     | "/stitching/bookings"
     | "/locations"
+    | "/posters"
       | "/expert/stitching"
     | "/tailor/stitching"
 
@@ -109,6 +111,7 @@ const NAV: {
     en: "Products",
     visibleTo: canManageProducts,
   },
+  { to: "/posters", icon: Images, ml: "പോസ്റ്ററുകൾ", en: "Posters", visibleTo: isAdminRole },
   {
   to: "/orders",
   icon: ClipboardList,
