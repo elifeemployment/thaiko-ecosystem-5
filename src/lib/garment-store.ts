@@ -39,8 +39,17 @@ function emit(next: StoreSnapshot) {
   listeners.forEach((listener) => listener());
 }
 
-function toRow(model: GarmentModel) {
-  return {
+function toRow(model: GarmentModel, ownerId?: string | null) {
+  const row: {
+    id: string;
+    code: string;
+    category: string;
+    status: string;
+    name: string;
+    data: NonNullable<Json>;
+    published_version: number;
+    created_by?: string;
+  } = {
     id: model.id,
     code: model.code,
     category: model.category,
@@ -49,7 +58,11 @@ function toRow(model: GarmentModel) {
     data: model as unknown as NonNullable<Json>,
     published_version: model.publishedVersion,
   };
+  const createdBy = model.createdBy ?? ownerId;
+  if (createdBy) row.created_by = createdBy;
+  return row;
 }
+
 
 
 export function refreshGarmentModels(): Promise<void> {
