@@ -43,10 +43,12 @@ function NewModelPage() {
       existingCodes={models.map((model) => model.code)}
       publisher={me.fullName || me.email}
       creatorId={me.id}
-      canPublish={canPublishGarmentModels(me.roles)}
+            canPublish={canPublishGarmentModels(me.roles)}
       canApprove={canApproveGarmentModels(me.roles)}
     />
   );
+}
+
 
 
 function NewModelForm({
