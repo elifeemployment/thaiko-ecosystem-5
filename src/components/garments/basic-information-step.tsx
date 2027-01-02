@@ -232,17 +232,108 @@ export function BasicInformationStep({
           </Field>
         </div>
       </SectionCard>
-      {(() => {
+           {(() => {
         const pricing = normalizeModelPricing(model.pricing);
         const perPieceTotal = (pricing.baseStitchingPrice ?? 0) + pricing.additionalCharge;
+        const purchaseCharge = pricing.isPaidModel ? pricing.modelPurchaseCharge : 0;
         return (
           <SectionCard
-            title={bi("തയ്യൽ നിരക്ക്", "Stitching Pricing")}
+            title={bi("തയ്യൽ നിരക്ക് & മോഡൽ ചാർജ്", "Stitching Pricing & Model Charge")}
             subtitle={bi(
-              "കളക്ഷൻ / പിക്കപ്പ് നിരക്കുകൾ ഇതിൽ ഉൾപ്പെടുന്നില്ല, അവ പ്രത്യേകം കണക്കാക്കും",
-              "Collection and pickup charges are separate from per-model stitching rates",
+              "കളക്ഷൻ / പിക്കപ്പ് നിരക്കുകൾ ഇതിൽ ഉൾപ്പെടുന്നില്ല; മോഡൽ ചാർജ് ബുക്കിംഗിന് ഒരിക്കൽ ചേർക്കും",
+              "Collection charges are separate; paid model charge is added once per booking",
             )}
           >
+            {/* Free / Paid Model Purchasing Charge */}
+            <div className="space-y-3 rounded-xl border bg-muted/30 p-3.5">
+              <div className="space-y-1.5">
+                <p className="text-sm font-medium text-foreground">
+                  {bi("മോഡൽ ഉപയോഗ നിരക്ക്", "Model Purchasing Type")}
+                </p>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onChange({
+                        ...model,
+                        pricing: {
+                          ...pricing,
+                          isPaidModel: false,
+                          modelPurchaseCharge: 0,
+                        },
+                      })
+                    }
+                    className={`h-11 rounded-lg border px-3 text-sm font-medium transition ${
+                      !pricing.isPaidModel
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "border-border bg-background text-foreground hover:bg-muted"
+                    }`}
+                  >
+                    {bi("സൗജന്യം (Free)", "Free")}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onChange({
+                        ...model,
+                        pricing: {
+                          ...pricing,
+                          isPaidModel: true,
+                        },
+                      })
+                    }
+                    className={`h-11 rounded-lg border px-3 text-sm font-medium transition ${
+                      pricing.isPaidModel
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "border-border bg-background text-foreground hover:bg-muted"
+                    }`}
+                  >
+                    {bi("പണമടച്ച് (Paid)", "Paid")}
+                  </button>
+                </div>
+              </div>
+
+              {pricing.isPaidModel ? (
+                <Field
+                  label={bi("മോഡൽ പർച്ചേസിംഗ് ചാർജ് (₹)", "Model Purchasing Charge (₹)")}
+                  htmlFor="model-purchase-charge"
+                  hint={bi(
+                    "ഈ മോഡൽ ഉപയോഗിക്കുന്നതിന് തയ്യൽ നിരക്കിനൊപ്പം ഈ തുക ചേർക്കും. അഡ്മിന് പിന്നീട് മാറ്റാം.",
+                    "Added once to the stitching total when this model is booked. Admins can edit later.",
+                  )}
+                >
+                  <Input
+                    id="model-purchase-charge"
+                    type="number"
+                    min={0}
+                    step="1"
+                    className="h-11 bg-background"
+                    placeholder="ഉദാ: 150"
+                    value={pricing.modelPurchaseCharge}
+                    onChange={(event) => {
+                      const parsed = Number(event.target.value);
+                      onChange({
+                        ...model,
+                        pricing: {
+                          ...pricing,
+                          isPaidModel: true,
+                          modelPurchaseCharge:
+                            Number.isFinite(parsed) && parsed >= 0 ? parsed : 0,
+                        },
+                      });
+                    }}
+                  />
+                </Field>
+              ) : (
+                <p className="text-xs text-muted-foreground">
+                  {bi(
+                    "ഈ മോഡൽ സൗജന്യമാണ് — തയ്യൽ നിരക്ക് മാത്രം ഈടാക്കും.",
+                    "This model is free to use — only stitching charges apply.",
+                  )}
+                </p>
+              )}
+            </div>
+
             <div className="grid gap-4 sm:grid-cols-2">
               <Field
                 label={bi("അടിസ്ഥാന തയ്യൽ നിരക്ക് (₹)", "Base Stitching Price (₹)")}
@@ -312,19 +403,32 @@ export function BasicInformationStep({
                 placeholder="ഉദാ: ലൈനിംഗ് ഉൾപ്പെടെ / എക്സ്ട്രാ ഡിസൈൻ ചാർജ്"
               />
             </Field>
-            <div className="rounded-xl border bg-muted/40 px-3 py-2 text-sm">
-              <span className="text-muted-foreground">
-                {bi("ഒരു വസ്ത്രത്തിനുള്ള ആകെ തയ്യൽ നിരക്ക്", "Per-piece stitching rate")}:{" "}
-              </span>
-              <span className="font-semibold text-foreground">
-                {pricing.baseStitchingPrice != null
-                  ? `₹${perPieceTotal.toFixed(2)}`
-                  : bi("നൽകിയിട്ടില്ല", "Not set")}
-              </span>
+            <div className="space-y-1 rounded-xl border bg-muted/40 px-3 py-2 text-sm">
+              <div>
+                <span className="text-muted-foreground">
+                  {bi("ഒരു വസ്ത്രത്തിനുള്ള തയ്യൽ നിരക്ക്", "Per-piece stitching rate")}:{" "}
+                </span>
+                <span className="font-semibold text-foreground">
+                  {pricing.baseStitchingPrice != null
+                    ? `₹${perPieceTotal.toFixed(2)}`
+                    : bi("നൽകിയിട്ടില്ല", "Not set")}
+                </span>
+              </div>
+              <div>
+                <span className="text-muted-foreground">
+                  {bi("മോഡൽ ചാർജ് (ഒരിക്കൽ)", "Model purchasing charge (once)")}:{" "}
+                </span>
+                <span className="font-semibold text-foreground">
+                  {pricing.isPaidModel && purchaseCharge > 0
+                    ? `₹${purchaseCharge.toFixed(2)}`
+                    : bi("സൗജന്യം (Free)", "Free")}
+                </span>
+              </div>
             </div>
           </SectionCard>
         );
       })()}
+
 
       <SectionCard
         title={bi("ചിത്രങ്ങൾ", "Garment Photos")}
