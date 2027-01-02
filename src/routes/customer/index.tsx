@@ -47,7 +47,7 @@ const HOW_THAIKO_STEPS = [
     titleMl: "വീട്ടിലെത്തി അളവെടുക്കുന്നു",
     titleEn: "Home Measurement",
     description:
-      "THAIKO staff visit the customer's home and take accurate body measurements.",
+      "THAIKO സ്റ്റാഫ് നിങ്ങളുടെ വീട്ടിലെത്തി കൃത്യമായ അളവുകൾ എടുക്കും",
     imageUrl:
       "https://phtmrbtnbswxxbttbaeo.supabase.co/storage/v1/object/public/How%20THAIKO%20Works/02.webp",
     imageAlt: "THAIKO staff taking body measurements at home",
