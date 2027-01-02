@@ -547,7 +547,7 @@ function ModelCard({
         </span>
       </div>
 
-      </div>
+ 
       <div className="flex min-w-0 flex-1 flex-col gap-2 p-3">
         <div className="min-w-0">
           <p className="truncate text-xs font-medium text-muted-foreground">
