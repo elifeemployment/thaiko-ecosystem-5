@@ -246,7 +246,7 @@ function ModelLibraryPage() {
            <PageHeader
         title="വസ്ത്ര മോഡലുകൾ"
         subtitle={`Garment Model Library · ${accessible.length} models`}
-        {...(canManage
+               {...(canCreate
           ? {
               action: (
                 <Button asChild size="lg">
@@ -257,6 +257,7 @@ function ModelLibraryPage() {
               ),
             }
           : {})}
+
       />
 
       <div className="space-y-3">
