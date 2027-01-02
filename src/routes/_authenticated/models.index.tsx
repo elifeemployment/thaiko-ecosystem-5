@@ -38,9 +38,12 @@ import { supabase } from "@/integrations/supabase/client";
 import { bi } from "@/lib/bilingual";
 import {
   canApproveGarmentModels,
+  canCreateGarmentModels,
+  canEditGarmentModel,
   canManageGarmentModels,
   canViewGarmentModels,
   CATEGORIES,
+
   categoryOf,
   duplicateModel,
   publishModel,
