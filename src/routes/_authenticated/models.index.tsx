@@ -384,7 +384,9 @@ function ModelLibraryPage() {
               model={model}
               listView={listView}
               eager={index < 3}
-              canManage={canManage}
+                           canEdit={canEditGarmentModel(me.roles, model, me.id)}
+              canDuplicate={canCreate}
+
               onView={() => setViewing(model)}
               onDuplicate={() => handleDuplicate(model)}
               onDelete={() => setDeleting(model)}
