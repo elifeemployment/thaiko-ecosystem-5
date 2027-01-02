@@ -117,7 +117,10 @@ function ModelLibraryPage() {
     };
   }, []);
 
-  const accessible = canManage ? models : models.filter((model) => model.status === "published");
+  const accessible = canManage
+    ? models
+    : models.filter((model) => model.status === "published" || model.createdBy === me.id);
+
   const missingSamples = canManage
     ? sampleModels().filter(
         (sample) => !models.some((model) => model.id === sample.id || model.code === sample.code),
