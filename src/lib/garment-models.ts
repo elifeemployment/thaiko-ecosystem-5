@@ -127,6 +127,8 @@ export type Production = {
 export type ModelPricing = {
   baseStitchingPrice: number | null;
   additionalCharge: number;
+  isPaidModel: boolean;
+  modelPurchaseCharge: number;
   notes: string;
 };
 
@@ -134,22 +136,37 @@ export function blankPricing(): ModelPricing {
   return {
     baseStitchingPrice: null,
     additionalCharge: 0,
+    isPaidModel: false,
+    modelPurchaseCharge: 0,
     notes: "",
   };
 }
 
 export function normalizeModelPricing(raw?: Partial<ModelPricing> | null): ModelPricing {
   const base =
-    typeof raw?.baseStitchingPrice === "number" && Number.isFinite(raw.baseStitchingPrice) && raw.baseStitchingPrice >= 0
+    typeof raw?.baseStitchingPrice === "number" &&
+    Number.isFinite(raw.baseStitchingPrice) &&
+    raw.baseStitchingPrice >= 0
       ? raw.baseStitchingPrice
       : null;
   const additional =
-    typeof raw?.additionalCharge === "number" && Number.isFinite(raw.additionalCharge) && raw.additionalCharge >= 0
+    typeof raw?.additionalCharge === "number" &&
+    Number.isFinite(raw.additionalCharge) &&
+    raw.additionalCharge >= 0
       ? raw.additionalCharge
       : 0;
+  const purchaseRaw =
+    typeof raw?.modelPurchaseCharge === "number" &&
+    Number.isFinite(raw.modelPurchaseCharge) &&
+    raw.modelPurchaseCharge >= 0
+      ? raw.modelPurchaseCharge
+      : 0;
+  const isPaidModel = raw?.isPaidModel === true || purchaseRaw > 0;
   return {
     baseStitchingPrice: base,
     additionalCharge: additional,
+    isPaidModel,
+    modelPurchaseCharge: isPaidModel ? purchaseRaw : 0,
     notes: typeof raw?.notes === "string" ? raw.notes : "",
   };
 }
