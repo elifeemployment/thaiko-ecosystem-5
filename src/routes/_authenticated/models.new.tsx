@@ -6,7 +6,7 @@ import { ModelWizard } from "@/components/garments/model-wizard";
 import {
   blankModel,
   canApproveGarmentModels,
-  canManageGarmentModels,
+  canCreateGarmentModels,
   canPublishGarmentModels,
 } from "@/lib/garment-models";
 import { useGarmentModelsState } from "@/lib/garment-store";
@@ -14,8 +14,9 @@ import { pageMeta } from "@/lib/head";
 
 export const Route = createFileRoute("/_authenticated/models/new")({
   beforeLoad: ({ context }) => {
-    if (!canManageGarmentModels(context.me.roles)) throw redirect({ to: "/dashboard" });
+    if (!canCreateGarmentModels(context.me.roles)) throw redirect({ to: "/dashboard" });
   },
+
   head: () => ({
     meta: pageMeta(
       "പുതിയ മോഡൽ (New Garment Model) – THAIKO",
