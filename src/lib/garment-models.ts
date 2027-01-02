@@ -186,6 +186,7 @@ export type GarmentModel = {
   history: VersionEntry[];
   createdAt: string;
   updatedAt: string;
+    createdBy?: string | null;
   pricing?: ModelPricing;
 
 };
