@@ -31,6 +31,51 @@ import {
   type ProductCategory,
 } from "@/lib/products/types";
 
+const HOW_THAIKO_STEPS = [
+  {
+    number: "01",
+    titleMl: "നിങ്ങളുടെ ഡിസൈൻ തിരഞ്ഞെടുക്കുക",
+    titleEn: "Choose Your Design",
+    description:
+      "Explore a variety of outfit models published by THAIKO fashion designers and tailors. Choose your favourite design or suggest your own design.",
+    imageUrl:
+      "https://phtmrbtnbswxxbttbaeo.supabase.co/storage/v1/object/public/How%20THAIKO%20Works/01.jpeg",
+    imageAlt: "Choosing an outfit design on THAIKO",
+  },
+  {
+    number: "02",
+    titleMl: "വീട്ടിലെത്തി അളവെടുക്കുന്നു",
+    titleEn: "Home Measurement",
+    description:
+      "THAIKO staff visit the customer's home and take accurate body measurements.",
+    imageUrl:
+      "https://phtmrbtnbswxxbttbaeo.supabase.co/storage/v1/object/public/How%20THAIKO%20Works/02.webp",
+    imageAlt: "THAIKO staff taking body measurements at home",
+  },
+  {
+    number: "03",
+    titleMl: "വിദഗ്ധ തയ്യൽ",
+    titleEn: "Expert Stitching",
+    description:
+      "A selected THAIKO tailor from the customer's local area stitches the outfit according to the confirmed measurements and selected design.",
+    imageUrl:
+      "https://phtmrbtnbswxxbttbaeo.supabase.co/storage/v1/object/public/How%20THAIKO%20Works/03.jpg",
+    imageAlt: "Local THAIKO tailor stitching a custom outfit",
+  },
+  {
+    number: "04",
+    titleMl: "വീട്ടുപടിക്കൽ ഡെലിവറി",
+    titleEn: "Doorstep Delivery",
+    description:
+      "Once stitching is complete, the finished outfit is delivered to the customer's home.",
+    imageUrl:
+      "https://phtmrbtnbswxxbttbaeo.supabase.co/storage/v1/object/public/How%20THAIKO%20Works/04.webp",
+    imageAlt: "Finished THAIKO outfit delivered to the doorstep",
+  },
+] as const;
+
+
+
 export const Route = createFileRoute("/customer/")({
   head: () => ({
     meta: [
