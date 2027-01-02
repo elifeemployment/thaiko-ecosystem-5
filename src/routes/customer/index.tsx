@@ -17,7 +17,7 @@ import {
   Tag,
 
   type LucideIcon,
-} from "lucide-react";
+} from "lucide-react"; 
 
 import { StorefrontShell } from "@/components/customer/storefront-shell";
 import { PosterCarousel } from "@/components/customer/poster-carousel";
