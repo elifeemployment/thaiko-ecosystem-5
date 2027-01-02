@@ -433,75 +433,7 @@ function CustomerStorefrontHome() {
 
 
                   
-            {/* Stitching Services */}
-      <section className="relative overflow-hidden border-y border-border/60 bg-gradient-to-br from-primary/10 via-muted/40 to-accent/30">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -left-16 top-1/2 size-56 -translate-y-1/2 rounded-full bg-primary/15 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-16 top-1/2 size-56 -translate-y-1/2 rounded-full bg-gold/20 blur-3xl"
-        />
-
-        <div className="relative mx-auto max-w-6xl px-4 py-8">
-          <h2 className="mb-4 text-xl font-bold tracking-tight sm:text-2xl">
-            തയ്യൽ സേവനങ്ങൾ (Stitching Services)
-          </h2>
-
-          <div className="grid gap-3 md:grid-cols-2">
-            {/* Stitch Your Own Fabric */}
-            <div className="group flex items-center gap-4 rounded-2xl border border-background/60 bg-background/60 p-4 shadow-sm backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:bg-background/75 hover:shadow-md">
-              <TailorAvatar variant="stitch" />
-              <div className="min-w-0 flex-1 space-y-1">
-                <h3 className="truncate text-sm font-semibold text-foreground sm:text-base">
-                  നിങ്ങളുടെ തുണി തയ്പ്പിക്കുക (Stitch Your Own Fabric)
-                </h3>
-                <p className="line-clamp-2 text-xs text-muted-foreground">
-                  Drop off your fabric and get custom stitching tailored to your
-                  exact fit.
-                </p>
-                <div className="pt-1.5">
-                  <Button asChild size="sm" className="h-8 rounded-full px-3.5 text-xs">
-                    <Link to="/customer/stitching">
-                      ബുക്ക് ചെയ്യുക (Book Now)
-                      <ArrowRight className="ml-1.5 size-3.5" />
-                    </Link>
-                  </Button>
-                </div>
-              </div>
-            </div>
-
-            {/* Shop & Stitch */}
-            <div className="group flex items-center gap-4 rounded-2xl border border-background/60 bg-background/60 p-4 shadow-sm backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:bg-background/75 hover:shadow-md">
-              <TailorAvatar variant="shop-stitch" />
-              <div className="min-w-0 flex-1 space-y-1">
-                <h3 className="truncate text-sm font-semibold text-foreground sm:text-base">
-                  ഷോപ്പ് &amp; സ്റ്റിച്ച് (Shop &amp; Stitch)
-                </h3>
-                <p className="line-clamp-2 text-xs text-muted-foreground">
-                  Pick stitching-eligible outfits or fabrics and add tailoring
-                  in your cart.
-                </p>
-                <div className="pt-1.5">
-                  <Button
-                    asChild
-                    size="sm"
-                    variant="outline"
-                    className="h-8 rounded-full border-primary/25 bg-background/70 px-3.5 text-xs hover:bg-primary/10"
-                  >
-                    <Link to="/customer/products" search={{ stitching: "yes" }}>
-                      തയ്യൽ യോഗ്യമായവ (Browse Eligible)
-                      <ArrowRight className="ml-1.5 size-3.5" />
-                    </Link>
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
+          
       {/* Featured Products */}
       <section className="mx-auto max-w-6xl px-4 py-12">
         <div className="mb-6 flex items-end justify-between gap-4">
