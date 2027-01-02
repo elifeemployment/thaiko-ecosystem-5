@@ -557,7 +557,7 @@ function ModelCard({
             </Button>
           </div>
         ) : null}
-               {canManage ? (
+                       {canEdit ? (
           <div className="mt-auto grid grid-cols-4 gap-1.5 pt-1">
             <button type="button" onClick={onView} aria-label={`View ${label}`} className={actionClass}>
               <Eye className="size-4" />
@@ -588,20 +588,31 @@ function ModelCard({
             </button>
           </div>
         ) : (
-          <div className="mt-auto grid grid-cols-2 gap-1.5 pt-1">
+          <div className={cn("mt-auto grid gap-1.5 pt-1", canDuplicate ? "grid-cols-3" : "grid-cols-2")}>
             <button type="button" onClick={onView} aria-label={`View ${label}`} className={actionClass}>
               <Eye className="size-4" />
             </button>
+            {canDuplicate ? (
+              <button
+                type="button"
+                onClick={onDuplicate}
+                aria-label={`Duplicate ${label}`}
+                className={actionClass}
+              >
+                <Copy className="size-4" />
+              </button>
+            ) : null}
             <Link
               to="/models/$modelId"
               params={{ modelId: model.id }}
               aria-label={`Open ${label}`}
               className={actionClass}
             >
-                          <span className="text-xs font-medium">{bi("തുറക്കുക", "Open")}</span>
+              <span className="text-xs font-medium">{bi("തുറക്കുക", "Open")}</span>
             </Link>
           </div>
         )}
+
       </div>
     </li>
   );
