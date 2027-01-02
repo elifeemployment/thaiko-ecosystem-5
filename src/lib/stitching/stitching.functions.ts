@@ -1562,22 +1562,50 @@ function readExpertModelImage(raw: unknown): string | null {
 function readModelPricing(raw: unknown): {
   basePrice: number | null;
   additionalCharge: number;
+  isPaidModel: boolean;
+  modelPurchaseCharge: number;
   notes: string | null;
 } {
-  if (!isJsonRecord(raw)) return { basePrice: null, additionalCharge: 0, notes: null };
+  if (!isJsonRecord(raw)) {
+    return {
+      basePrice: null,
+      additionalCharge: 0,
+      isPaidModel: false,
+      modelPurchaseCharge: 0,
+      notes: null,
+    };
+  }
   const pricing = raw["pricing"];
-  if (!isJsonRecord(pricing)) return { basePrice: null, additionalCharge: 0, notes: null };
+  if (!isJsonRecord(pricing)) {
+    return {
+      basePrice: null,
+      additionalCharge: 0,
+      isPaidModel: false,
+      modelPurchaseCharge: 0,
+      notes: null,
+    };
+  }
   const baseRaw = pricing["baseStitchingPrice"];
   const addRaw = pricing["additionalCharge"];
+  const purchaseRaw = pricing["modelPurchaseCharge"];
+  const isPaidRaw = pricing["isPaidModel"];
   const notesRaw = pricing["notes"];
+  const validPurchase =
+    typeof purchaseRaw === "number" && Number.isFinite(purchaseRaw) && purchaseRaw >= 0
+      ? purchaseRaw
+      : 0;
+  const isPaidModel = isPaidRaw === true || validPurchase > 0;
   return {
     basePrice:
       typeof baseRaw === "number" && Number.isFinite(baseRaw) && baseRaw >= 0 ? baseRaw : null,
     additionalCharge:
       typeof addRaw === "number" && Number.isFinite(addRaw) && addRaw >= 0 ? addRaw : 0,
+    isPaidModel,
+    modelPurchaseCharge: isPaidModel ? validPurchase : 0,
     notes: typeof notesRaw === "string" && notesRaw.trim() ? notesRaw.trim() : null,
   };
 }
+
 
 function readExpertMeasurementPoints(raw: unknown): ExpertMeasurementPoint[] {
   if (!isJsonRecord(raw) || !Array.isArray(raw["measurements"])) return [];
