@@ -459,50 +459,55 @@ function CustomerStorefrontHome() {
         </section>
       ) : null}
 
-      {/* How THAIKO Works */}
-      <section className="border-t border-border bg-card">
-        <div className="mx-auto max-w-6xl px-4 py-12">
-          <h2 className="mb-8 text-center text-2xl font-bold tracking-tight">
-            THAIKO എങ്ങനെ പ്രവർത്തിക്കുന്നു (How THAIKO Works)
-          </h2>
-          <div className="grid gap-6 sm:grid-cols-3">
-            <div className="space-y-2 text-center">
-              <div className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-                <ShoppingBag className="size-6" />
-              </div>
-              <h3 className="font-semibold">1. തിരഞ്ഞെടുക്കുക (Choose)</h3>
-              <p className="text-sm text-muted-foreground">
-                Pick a ready outfit, stitching-eligible fabric, or book with
-                your own cloth.
-              </p>
-            </div>
-            <div className="space-y-2 text-center">
-              <div className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-                <Ruler className="size-6" />
-              </div>
-              <h3 className="font-semibold">2. അളവുകൾ (Measurements)</h3>
-              <p className="text-sm text-muted-foreground">
-                Our tailors confirm your exact fit so every garment feels made
-                just for you.
-              </p>
-            </div>
-            <div className="space-y-2 text-center">
-              <div className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-                <Truck className="size-6" />
-              </div>
-              <h3 className="font-semibold">3. ഡെലിവറി (Delivery)</h3>
-              <p className="text-sm text-muted-foreground">
-                Receive your finished order neatly pressed right at your door
-                steps.
-              </p>
-            </div>
+           {/* How THAIKO Works */}
+      <section className="border-t border-thaiko-gold/30 bg-thaiko-ivory">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:py-14">
+          <div className="mb-8 text-center sm:mb-10">
+            <h2 className="text-2xl font-bold tracking-tight text-thaiko-emerald sm:text-3xl">
+              THAIKO എങ്ങനെ പ്രവർത്തിക്കുന്നു?
+            </h2>
+            <p className="mt-1 text-sm font-medium tracking-wide text-muted-foreground sm:text-base">
+              How THAIKO Works
+            </p>
+            <div className="mx-auto mt-3 h-0.5 w-16 rounded-full bg-thaiko-gold" />
           </div>
-          <div className="mt-8 flex items-center justify-center gap-2 text-xs text-muted-foreground">
-            <CheckCircle2 className="size-4 text-primary" />
-            Trusted local tailoring • Transparent pricing • Easy order tracking
+
+          <div className="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+            {HOW_THAIKO_STEPS.map((step) => (
+              <article
+                key={step.number}
+                className="flex h-full flex-col overflow-hidden rounded-2xl border border-thaiko-gold/35 bg-card shadow-sm transition-shadow hover:shadow-md"
+              >
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
+                  <img
+                    src={step.imageUrl}
+                    alt={step.imageAlt}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover object-center"
+                  />
+                  <span className="absolute left-3 top-3 inline-flex items-center rounded-full border border-thaiko-gold/60 bg-thaiko-emerald px-2.5 py-0.5 text-xs font-semibold tracking-wider text-thaiko-emerald-foreground shadow-sm">
+                    {step.number}
+                  </span>
+                </div>
+
+                <div className="flex flex-1 flex-col gap-1.5 p-4">
+                  <h3 className="text-sm font-bold leading-snug text-thaiko-emerald sm:text-base">
+                    {step.number} – {step.titleMl}
+                  </h3>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-thaiko-gold">
+                    {step.titleEn}
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                    {step.description}
+                  </p>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
+
     </StorefrontShell>
   );
 }
