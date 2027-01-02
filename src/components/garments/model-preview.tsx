@@ -164,25 +164,49 @@ export function ModelPreview({
                 ))}
               </ul>
             ) : null}
-                        {pricing.baseStitchingPrice != null ? (
-              <div className="rounded-xl border bg-muted/40 p-3 text-sm">
-                <p className="font-semibold text-foreground">
-                  {bi("തയ്യൽ നിരക്ക്", "Stitching Price")}: ₹
-                  {(pricing.baseStitchingPrice + pricing.additionalCharge).toFixed(2)}
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  Base ₹{pricing.baseStitchingPrice.toFixed(2)}
-                  {pricing.additionalCharge > 0
-                    ? ` + Additional ₹${pricing.additionalCharge.toFixed(2)}`
-                    : ""}
-                  {" · "}
-                  {bi("കളക്ഷൻ ചാർജ് പ്രത്യേകം", "Collection charge separate")}
-                </p>
+                              {pricing.baseStitchingPrice != null || pricing.isPaidModel ? (
+              <div className="space-y-1.5 rounded-xl border bg-muted/40 p-3 text-sm">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span
+                    className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                      pricing.isPaidModel && pricing.modelPurchaseCharge > 0
+                        ? "bg-primary/15 text-primary"
+                        : "bg-secondary text-secondary-foreground"
+                    }`}
+                  >
+                    {pricing.isPaidModel && pricing.modelPurchaseCharge > 0
+                      ? `${bi("പെയ്ഡ് മോഡൽ", "Paid Model")}: ₹${pricing.modelPurchaseCharge.toFixed(2)}`
+                      : bi("സൗജന്യ മോഡൽ (Free)", "Free Model")}
+                  </span>
+                </div>
+                {pricing.baseStitchingPrice != null ? (
+                  <>
+                    <p className="font-semibold text-foreground">
+                      {bi("തയ്യൽ നിരക്ക്", "Stitching Price")}: ₹
+                      {(pricing.baseStitchingPrice + pricing.additionalCharge).toFixed(2)}
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      Base ₹{pricing.baseStitchingPrice.toFixed(2)}
+                      {pricing.additionalCharge > 0
+                        ? ` + Additional ₹${pricing.additionalCharge.toFixed(2)}`
+                        : ""}
+                      {pricing.isPaidModel && pricing.modelPurchaseCharge > 0
+                        ? ` + Model ₹${pricing.modelPurchaseCharge.toFixed(2)}`
+                        : ""}
+                      {" · "}
+                      {bi("കളക്ഷൻ ചാർജ് പ്രത്യേകം", "Collection charge separate")}
+                    </p>
+                  </>
+                ) : null}
                 {pricing.notes ? (
                   <p className="mt-1 text-xs text-muted-foreground">{pricing.notes}</p>
                 ) : null}
               </div>
-            ) : null}
+            ) : (
+              <span className="inline-block rounded-full bg-secondary px-2.5 py-0.5 text-xs font-medium text-secondary-foreground">
+                {bi("സൗജന്യ മോഡൽ (Free)", "Free Model")}
+              </span>
+            )}
 
           </div>
         </div>
