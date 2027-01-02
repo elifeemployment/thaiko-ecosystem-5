@@ -502,8 +502,13 @@ function ModelCard({
   onReturn: (() => void) | null;
 }) {
 
-  const category = categoryOf(model.category);
+   const category = categoryOf(model.category);
   const label = model.name || "Untitled";
+  const pricing = normalizeModelPricing(model.pricing);
+  const isPaid = pricing.isPaidModel && pricing.modelPurchaseCharge > 0;
+  const chargeText = Number.isInteger(pricing.modelPurchaseCharge)
+    ? String(pricing.modelPurchaseCharge)
+    : pricing.modelPurchaseCharge.toFixed(2);
   const actionClass =
     "flex h-10 items-center justify-center rounded-lg border bg-background text-foreground transition-colors hover:bg-accent";
 
@@ -514,7 +519,7 @@ function ModelCard({
         listView ? "grid grid-cols-[5.5rem_minmax(0,1fr)] sm:grid-cols-[7rem_minmax(0,1fr)]" : "flex flex-col",
       )}
     >
-      <div className={cn("bg-muted", listView ? "h-full min-h-32" : "aspect-[3/4]")}>
+      <div className={cn("relative overflow-hidden bg-muted", listView ? "h-full min-h-32" : "aspect-[3/4]")}>
         {model.images.main ? (
           <img
             src={model.images.main}
@@ -527,6 +532,21 @@ function ModelCard({
             ചിത്രം ഇല്ല · No image
           </p>
         )}
+        <span
+          className={cn(
+            "pointer-events-none absolute top-2 left-2 rounded-full font-bold tracking-wide shadow-md ring-1",
+            listView ? "px-2 py-0.5 text-[10px]" : "px-2.5 py-1 text-xs",
+            isPaid
+              ? "bg-primary text-primary-foreground ring-background/80"
+              : "bg-secondary text-secondary-foreground ring-primary/25",
+          )}
+        >
+          {isPaid
+            ? `പെയ്ഡ് · Paid ₹${chargeText}`
+            : "സൗജന്യം · Free"}
+        </span>
+      </div>
+
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-2 p-3">
         <div className="min-w-0">
