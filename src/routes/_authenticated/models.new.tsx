@@ -52,17 +52,20 @@ function NewModelPage() {
 function NewModelForm({
   existingCodes,
   publisher,
+  creatorId,
   canPublish,
   canApprove,
 }: {
   existingCodes: string[];
   publisher: string;
+  creatorId: string;
   canPublish: boolean;
   canApprove: boolean;
 }) {
-  const [initial] = useState(() =>
-    blankModel(existingCodes, new Date().toISOString(), () => crypto.randomUUID()),
-  );
+  const [initial] = useState(() => ({
+    ...blankModel(existingCodes, new Date().toISOString(), () => crypto.randomUUID()),
+    createdBy: creatorId,
+  }));
   return (
     <ModelWizard
       initial={initial}
@@ -73,3 +76,4 @@ function NewModelForm({
     />
   );
 }
+
