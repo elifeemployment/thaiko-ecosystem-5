@@ -33,7 +33,7 @@ import {
 
 const HOW_THAIKO_STEPS = [
   {
-    number: "01",
+    number: "01", 
     titleMl: "നിങ്ങളുടെ ഡിസൈൻ തിരഞ്ഞെടുക്കുക",
     titleEn: "Choose Your Design",
     description:
