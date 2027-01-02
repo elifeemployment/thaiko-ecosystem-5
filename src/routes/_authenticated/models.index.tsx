@@ -479,7 +479,8 @@ function ModelCard({
   model,
   listView,
   eager,
-  canManage,
+  canEdit,
+  canDuplicate,
   onView,
   onDuplicate,
   onDelete,
@@ -489,13 +490,15 @@ function ModelCard({
   model: GarmentModel;
   listView: boolean;
   eager: boolean;
-  canManage: boolean;
+  canEdit: boolean;
+  canDuplicate: boolean;
   onView: () => void;
   onDuplicate: () => void;
   onDelete: () => void;
   onApprove: (() => void) | null;
   onReturn: (() => void) | null;
 }) {
+
   const category = categoryOf(model.category);
   const label = model.name || "Untitled";
   const actionClass =
