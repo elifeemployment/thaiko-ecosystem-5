@@ -33,8 +33,7 @@ export const Route = createFileRoute("/_authenticated/models/$modelId")({
 function EditModelPage() {
   const { modelId } = Route.useParams();
   const { me } = Route.useRouteContext();
-  const { models, loaded } = useGarmentModelsState();
-  const canManage = canManageGarmentModels(me.roles);
+   const { models, loaded } = useGarmentModelsState();
 
   if (!loaded) {
     return (
@@ -43,6 +42,24 @@ function EditModelPage() {
       </div>
     );
   }
+
+  const model = models.find((item) => item.id === modelId);
+  const canEdit = model ? canEditGarmentModel(me.roles, model, me.id) : false;
+  const isOwner = model ? model.createdBy === me.id : false;
+
+  if (!model || (!canEdit && !isOwner && model.status !== "published")) {
+    return (
+      <div className="rounded-2xl border bg-card p-6 text-center">
+        <p className="text-lg font-semibold text-foreground">ഈ മോഡൽ കണ്ടെത്താനായില്ല</p>
+        <p className="text-sm text-muted-foreground">This garment model was not found.</p>
+        <Button asChild className="mt-4">
+          <Link to="/models">{bi("മോഡലുകളിലേക്ക് മടങ്ങുക", "Back to Garment Models")}</Link>
+        </Button>
+      </div>
+    );
+  }
+
+  if (!canEdit) {
 
   const model = models.find((item) => item.id === modelId);
 
