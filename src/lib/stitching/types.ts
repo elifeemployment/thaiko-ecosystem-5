@@ -432,6 +432,8 @@ export interface ExpertBookingOptions {
     publishedVersion: number;
     basePrice: number | null;
     additionalCharge: number;
+    isPaidModel: boolean;
+    modelPurchaseCharge: number;
     pricingNotes: string | null;
     imageUrl: string | null;
     images: ExpertModelImages;
