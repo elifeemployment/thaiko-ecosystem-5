@@ -80,10 +80,15 @@ export function refreshGarmentModels(): Promise<void> {
       emit({ ...snapshot, loaded: true });
       return;
     }
-    const rows = (data ?? []) as unknown as GarmentModelRow[];
-    emit({ models: rows.map((row) => row.data), loaded: true });
+       const rows = (data ?? []) as unknown as GarmentModelRow[];
+    emit({
+      models: rows.map((row) => ({
+        ...row.data,
+        createdBy: row.created_by ?? row.data.createdBy ?? null,
+      })),
+      loaded: true,
+    });
 
-  })();
 
   return loading;
 }
