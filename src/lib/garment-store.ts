@@ -81,17 +81,18 @@ export function refreshGarmentModels(): Promise<void> {
       return;
     }
        const rows = (data ?? []) as unknown as GarmentModelRow[];
-    emit({
+      emit({
       models: rows.map((row) => ({
         ...row.data,
         createdBy: row.created_by ?? row.data.createdBy ?? null,
       })),
       loaded: true,
     });
-
+  })();
 
   return loading;
 }
+
 
 export function resetGarmentModels(): void {
   loading = null;
