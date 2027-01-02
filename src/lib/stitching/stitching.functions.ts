@@ -1687,9 +1687,12 @@ export const getExpertBookingOptions = createServerFn({ method: "GET" })
               code: m.code,
               name: m.name,
               publishedVersion: m.published_version ?? 1,
-              basePrice: pricing.basePrice,
+                           basePrice: pricing.basePrice,
               additionalCharge: pricing.additionalCharge,
+              isPaidModel: pricing.isPaidModel,
+              modelPurchaseCharge: pricing.modelPurchaseCharge,
               pricingNotes: pricing.notes,
+
               imageUrl: readExpertModelImage(m.data),
               images: readExpertModelImages(m.data),
               measurementPoints: readExpertMeasurementPoints(m.data),
