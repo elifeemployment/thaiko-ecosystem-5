@@ -216,7 +216,7 @@ export function canApproveGarmentModels(roles: readonly AppRole[]): boolean {
 }
 
 
-/** Next free code for a category, such as THK-CHU-0004. */
+/** Next free code for a category, such as THK-CHU-0004. */canApproveGarmentModels
 export function generateModelCode(category: CategoryId, existingCodes: readonly string[]): string {
   const prefix = `THK-${categoryOf(category).codePrefix}-`;
   const highest = existingCodes
@@ -226,6 +226,32 @@ export function generateModelCode(category: CategoryId, existingCodes: readonly 
     .reduce((max, value) => Math.max(max, value), 0);
   return `${prefix}${String(highest + 1).padStart(4, "0")}`;
 }
+/** Admins, fashion designers, measurement experts and tailors can create their own models. */
+export function canCreateGarmentModels(roles: readonly AppRole[]): boolean {
+  return (
+    canManageGarmentModels(roles) ||
+    roles.includes("measurement_expert") ||
+    roles.includes("tailor")
+  );
+}
+
+/** Check if the signed-in user can edit/delete a specific garment model. */
+export function canEditGarmentModel(
+  roles: readonly AppRole[],
+  model: Pick<GarmentModel, "status" | "createdBy">,
+  userId: string,
+): boolean {
+  if (roles.includes("super_admin") || roles.includes("admin")) return true;
+  if (model.status === "published") return false;
+  if (roles.includes("fashion_designer")) {
+    return !model.createdBy || model.createdBy === userId;
+  }
+  if (roles.includes("measurement_expert") || roles.includes("tailor")) {
+    return model.createdBy === userId;
+  }
+  return false;
+}
+
 
 const CHURIDAR_POINTS: Omit<MeasurementPoint, "id" | "unit" | "referenceImage" | "videoUrl">[] = [
   {
