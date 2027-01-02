@@ -61,21 +61,7 @@ function EditModelPage() {
 
   if (!canEdit) {
 
-  const model = models.find((item) => item.id === modelId);
 
-  if (!model || (!canManage && model.status !== "published")) {
-    return (
-      <div className="rounded-2xl border bg-card p-6 text-center">
-        <p className="text-lg font-semibold text-foreground">ഈ മോഡൽ കണ്ടെത്താനായില്ല</p>
-        <p className="text-sm text-muted-foreground">This garment model was not found.</p>
-        <Button asChild className="mt-4">
-          <Link to="/models">{bi("മോഡലുകളിലേക്ക് മടങ്ങുക", "Back to Garment Models")}</Link>
-        </Button>
-      </div>
-    );
-  }
-
-  if (!canManage) {
     return (
       <div className="space-y-5">
         <div className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3">
