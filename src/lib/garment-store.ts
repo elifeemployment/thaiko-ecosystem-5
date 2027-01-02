@@ -125,15 +125,24 @@ export function getGarmentModels(): GarmentModel[] {
 }
 
 export async function upsertGarmentModel(model: GarmentModel): Promise<boolean> {
-  const { error } = await table().upsert(toRow(model) as never, { onConflict: "id" });
+  let ownerId = model.createdBy ?? null;
+  if (!ownerId) {
+    const { data: userData } = await supabase.auth.getUser();
+    ownerId = userData.user?.id ?? null;
+  }
+  const modelWithOwner: GarmentModel = ownerId ? { ...model, createdBy: ownerId } : model;
+
+  const { error } = await table().upsert(toRow(modelWithOwner, ownerId) as never, {
+    onConflict: "id",
+  });
   if (error) {
     console.error("[upsertGarmentModel]", error.message);
     return false;
   }
-  const exists = snapshot.models.some((item) => item.id === model.id);
+  const exists = snapshot.models.some((item) => item.id === modelWithOwner.id);
   const nextModels = exists
-    ? snapshot.models.map((item) => (item.id === model.id ? model : item))
-    : [model, ...snapshot.models];
+    ? snapshot.models.map((item) => (item.id === modelWithOwner.id ? modelWithOwner : item))
+    : [modelWithOwner, ...snapshot.models];
 
   emit({ models: nextModels, loaded: true });
   return true;
