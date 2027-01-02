@@ -745,14 +745,17 @@ export const listCustomerStitchingOptions = createServerFn({ method: "GET" }).ha
             : chosen?.base_stitching_price != null
               ? Number(chosen.base_stitching_price)
               : null,
-        additionalCharge:
+               additionalCharge:
           savedPricing.basePrice != null
             ? savedPricing.additionalCharge
             : chosen
               ? Number(chosen.additional_charge ?? 0)
               : 0,
+        isPaidModel: savedPricing.isPaidModel,
+        modelPurchaseCharge: savedPricing.modelPurchaseCharge,
       };
     });
+
 
 
     const measurements: StitchingMeasurementOption[] = (measurementsRes.data ?? []).map((r) => ({
