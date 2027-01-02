@@ -160,12 +160,16 @@ function ModelLibraryPage() {
   });
 
    async function handleDuplicate(model: GarmentModel) {
-    const copy = duplicateModel(
-      model,
-      models.map((item) => item.code),
-      new Date().toISOString(),
-      () => crypto.randomUUID(),
-    );
+       const copy = {
+      ...duplicateModel(
+        model,
+        models.map((item) => item.code),
+        new Date().toISOString(),
+        () => crypto.randomUUID(),
+      ),
+      createdBy: me.id,
+    };
+
     if (await upsertGarmentModel(copy)) {
       toast.success(bi("പകർപ്പ് ഡ്രാഫ്റ്റായി ചേർത്തു", `Copy added as draft ${copy.code}`));
     } else {
