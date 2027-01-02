@@ -37,7 +37,8 @@ const HOW_THAIKO_STEPS = [
     titleMl: "നിങ്ങളുടെ ഡിസൈൻ തിരഞ്ഞെടുക്കുക",
     titleEn: "Choose Your Design",
     description:
-"ഫാഷൻ ഡിസൈനർമാരും ടെയ്‌ലർമാരും പ്രസിദ്ധീകരിക്കുന്ന വിവിധ വസ്ത്ര മോഡലുകളിൽ നിന്ന് ഇഷ്ടമുള്ളത് തിരഞ്ഞെടുക്കാം. അല്ലെങ്കിൽ സ്വന്തം ഡിസൈൻ നിർദേശിക്കാം"    imageUrl:
+      "ഫാഷൻ ഡിസൈനർമാരും ടെയ്‌ലർമാരും പ്രസിദ്ധീകരിക്കുന്ന വിവിധ വസ്ത്ര മോഡലുകളിൽ നിന്ന് ഇഷ്ടമുള്ളത് തിരഞ്ഞെടുക്കാം. അല്ലെങ്കിൽ സ്വന്തം ഡിസൈൻ നിർദേശിക്കാം",
+    imageUrl:
       "https://phtmrbtnbswxxbttbaeo.supabase.co/storage/v1/object/public/How%20THAIKO%20Works/01.jpeg",
     imageAlt: "Choosing an outfit design on THAIKO",
   },
