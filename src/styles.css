@@ -119,6 +119,11 @@
   --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
   --sidebar-border: oklch(0.929 0.013 255.508);
   --sidebar-ring: oklch(0.704 0.04 256.788);
+    --thaiko-emerald: oklch(0.36 0.085 162);
+  --thaiko-emerald-foreground: oklch(0.97 0.01 90);
+  --thaiko-ivory: oklch(0.975 0.014 88);
+  --thaiko-gold: oklch(0.74 0.12 80);
+
 }
 
 .dark {
