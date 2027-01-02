@@ -1337,13 +1337,18 @@ function ExpertStitchingPage() {
                   stitchingPrice.trim() !== "" && Number.isFinite(priceNum) && priceNum >= 0
                     ? priceNum
                     : 0;
-                const qty = Math.max(1, activeBooking?.quantity ?? 1);
+                               const qty = Math.max(1, activeBooking?.quantity ?? 1);
+                const modelPurchaseCharge =
+                  pricingModel?.isPaidModel && (pricingModel.modelPurchaseCharge ?? 0) > 0
+                    ? Number(pricingModel.modelPurchaseCharge)
+                    : 0;
                 const addCharge =
                   pricingModel?.additionalCharge && pricingModel.additionalCharge > 0
                     ? pricingModel.additionalCharge
                     : Number(activeBooking?.additionalCharges ?? 0);
                 const collectionCharge = Number(activeBooking?.collectionCharge ?? 0);
-                const estimatedTotal = validPrice * qty + addCharge + collectionCharge;
+                const estimatedTotal =
+                  validPrice * qty + modelPurchaseCharge + addCharge + collectionCharge;
 
                 return (
                   <div className="space-y-3 rounded-xl border bg-muted/30 p-3.5">
@@ -1387,6 +1392,16 @@ function ExpertStitchingPage() {
                         <span>₹{(validPrice * qty).toFixed(2)}</span>
                       </div>
                       <div className="flex justify-between">
+                        <span className="text-muted-foreground">
+                          മോഡൽ ചാർജ് (Model Charge)
+                        </span>
+                        <span>
+                          {modelPurchaseCharge > 0
+                            ? `₹${modelPurchaseCharge.toFixed(2)}`
+                            : "സൗജന്യം (Free)"}
+                        </span>
+                      </div>
+                      <div className="flex justify-between">
                         <span className="text-muted-foreground">അധിക ചാർജ് (Additional)</span>
                         <span>₹{addCharge.toFixed(2)}</span>
                       </div>
@@ -1396,6 +1411,7 @@ function ExpertStitchingPage() {
                         </span>
                         <span>₹{collectionCharge.toFixed(2)}</span>
                       </div>
+
                       <div className="flex justify-between border-t pt-1 font-semibold text-foreground">
                         <span>ആകെ (Total)</span>
                         <span>₹{estimatedTotal.toFixed(2)}</span>
