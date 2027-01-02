@@ -305,11 +305,12 @@ function CustomerProductsPage() {
                       </div>
                     )}
                     <div className="absolute left-2.5 top-2.5 flex flex-wrap gap-1">
-                      {!product.inStock ? (
+                                           {!product.inStock ? (
                         <Badge variant="destructive" className="text-xs">
-                          സ്റ്റോക്കില്ല (Out)
+                          സ്റ്റോക്കില്ല (Out of Stock)
                         </Badge>
                       ) : hasDiscount ? (
+
                         <Badge variant="default" className="text-xs">
                           ഓഫർ (Offer)
                         </Badge>
