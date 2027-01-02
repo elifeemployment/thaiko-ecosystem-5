@@ -38,15 +38,16 @@ function NewModelPage() {
     );
   }
 
-  return (
+    return (
     <NewModelForm
       existingCodes={models.map((model) => model.code)}
       publisher={me.fullName || me.email}
+      creatorId={me.id}
       canPublish={canPublishGarmentModels(me.roles)}
       canApprove={canApproveGarmentModels(me.roles)}
     />
   );
-}
+
 
 function NewModelForm({
   existingCodes,
