@@ -8,11 +8,12 @@ import { Button } from "@/components/ui/button";
 import { bi } from "@/lib/bilingual";
 import {
   canApproveGarmentModels,
-  canManageGarmentModels,
+  canEditGarmentModel,
   canPublishGarmentModels,
   canViewGarmentModels,
   versionLabel,
 } from "@/lib/garment-models";
+
 import { useGarmentModelsState } from "@/lib/garment-store";
 import { pageMeta } from "@/lib/head";
 
